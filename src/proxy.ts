@@ -14,6 +14,15 @@ const NO_AUTH_PATHS = [
   "/auth/forgot-password",
 ];
 
+const PUBLIC_PATHS = ["/", "/products", "/robots.txt", "/sitemap.xml"];
+
+const isPublicPath = (pathname: string) =>
+  pathname === "/" ||
+  pathname === "/robots.txt" ||
+  pathname === "/sitemap.xml" ||
+  pathname === "/products" ||
+  pathname.startsWith("/products/");
+
 const PUBLIC_PWA_FILES = [
   "/sw.js",
   "/manifest.webmanifest",
@@ -77,6 +86,10 @@ const middleware = async (request: NextRequest) => {
 
   const isNoAuthRoute = isPathMatch(pathname, NO_AUTH_PATHS);
   const isAuthenticated = Boolean(token && user);
+
+  if (isPublicPath(pathname)) {
+    return NextResponse.next({ headers });
+  }
 
   if (isNoAuthRoute) {
     if (isAuthenticated) {
