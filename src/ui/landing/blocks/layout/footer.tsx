@@ -25,7 +25,7 @@ export const LandingFooter = () => {
                 alt={SITE.name}
                 width={1162}
                 height={982}
-                className="h-12 w-auto object-contain"
+                className="h-16 w-auto object-contain"
               />
             </Link>
 
@@ -136,15 +136,24 @@ export const LandingFooter = () => {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-center text-sm text-slate-500 sm:text-left">
-            © {currentYear} {FOOTER.copyright.name}. {FOOTER.copyright.message}
+            © {currentYear} {SITE.name}. All rights reserved.
           </p>
 
-          <Link
-            href="/products"
-            className="rounded-2xl border border-white/15 bg-white/8 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/15"
-          >
-            {SHOP_LINK.label}
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/auth/login"
+              className="text-xs font-medium text-slate-600 underline decoration-slate-700 underline-offset-4 transition hover:text-slate-400 hover:decoration-slate-500"
+            >
+              Staff
+            </Link>
+
+            <Link
+              href="/"
+              className="rounded-2xl border border-white/15 bg-white/8 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/15"
+            >
+              {SHOP_LINK.label}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
