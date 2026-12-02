@@ -93,114 +93,138 @@ export const LandingHeader = () => {
     };
   }, [pathname]);
 
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = href.split("#")[1];
+
+    if (pathname !== "/" || !id) return;
+
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+    const section = document.getElementById(id);
+
+    if (!section) return;
+
+    e.preventDefault();
+
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    window.history.replaceState(window.history.state, "", href);
+  };
+
   const solid = scrolled || open;
 
   return (
-    <header
-      ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ease-in-out ${
-        solid
-          ? "border-white/10 bg-slate-950/80 backdrop-blur-xl"
-          : "border-transparent bg-transparent backdrop-blur-none"
-      }`}
-    >
-      <div className="mx-auto flex h-16 w-[92%] items-center justify-between gap-4">
-        <Link href="/" aria-label="Harrum Cloth House" className="flex shrink-0 items-center">
-          <Image
-            src="/app-logo.png"
-            alt="Harrum Cloth House"
-            width={1162}
-            height={982}
-            priority
-            className="mt-2 h-15 w-auto object-contain"
-          />
-        </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map(link => {
-            const isActive = link.href.split("#")[1] === activeId;
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? "location" : undefined}
-                className={`relative rounded-xl px-4 py-2 text-[0.875rem] font-medium transition after:inset-x-[16%] hover:bg-white/10 hover:text-white ${underline(isActive)} ${
-                  isActive ? "text-white" : "text-slate-200"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href={SHOP_LINK.href}
-            className="hidden items-center justify-center rounded-2xl bg-linear-to-r from-cyan-500 via-blue-500 to-fuchsia-500 px-5 py-2 text-[0.875rem] font-semibold text-white shadow-lg shadow-cyan-950/30 transition hover:opacity-95 active:scale-[0.98] md:inline-flex"
-          >
-            {SHOP_LINK.label}
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setOpen(v => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-slate-100 transition hover:bg-white/15 md:hidden"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
+    <>
       <div
-        id="mobile-nav"
-        inert={!open}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out md:hidden ${
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-md transition-opacity duration-300 ease-in-out md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ease-in-out ${
+          solid
+            ? "border-white/10 bg-slate-950/80 backdrop-blur-xl"
+            : "border-transparent bg-transparent backdrop-blur-none"
         }`}
       >
-        <div className="overflow-hidden">
-          <nav aria-label="Mobile" className="mx-auto w-[92%] pt-1 pb-5">
-            <ul className="flex flex-col gap-1">
-              {NAV_LINKS.map(link => {
-                const isActive = link.href.split("#")[1] === activeId;
+        <div className="mx-auto flex h-16 w-[92%] items-center justify-between gap-4">
+          <Link href="/" aria-label="Harrum Cloth House" className="flex shrink-0 items-center">
+            <Image
+              src="/app-logo.png"
+              alt="Harrum Cloth House"
+              width={1162}
+              height={982}
+              priority
+              className="my-2 h-15 w-auto object-contain"
+            />
+          </Link>
 
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`block rounded-2xl px-4 py-3 text-[0.9375rem] font-medium transition hover:bg-white/10 hover:text-white ${
-                        isActive ? "text-white" : "text-slate-200"
-                      }`}
-                    >
-                      <span
-                        className={`relative inline-block after:inset-x-0 after:-bottom-1 ${underline(isActive)}`}
-                      >
-                        {link.label}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map(link => {
+              const isActive = link.href.split("#")[1] === activeId;
 
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={e => handleSectionClick(e, link.href)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative rounded-xl px-4 py-2 text-[0.875rem] font-medium transition after:inset-x-[16%] hover:bg-white/10 hover:text-white ${underline(isActive)} ${
+                    isActive ? "text-white" : "text-slate-200"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
             <Link
               href={SHOP_LINK.href}
-              onClick={() => setOpen(false)}
-              className="mt-3 flex w-full items-center justify-center rounded-2xl bg-linear-to-r from-cyan-500 via-blue-500 to-fuchsia-500 px-4 py-3 text-[0.9375rem] font-semibold text-white shadow-lg shadow-cyan-950/30"
+              className="hidden items-center justify-center rounded-2xl bg-linear-to-r from-cyan-500 via-blue-500 to-fuchsia-500 px-5 py-2 text-[0.875rem] font-semibold text-white shadow-lg shadow-cyan-950/30 transition hover:opacity-95 active:scale-[0.98] md:inline-flex"
             >
               {SHOP_LINK.label}
             </Link>
-          </nav>
+
+            <button
+              type="button"
+              onClick={() => setOpen(v => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-slate-100 transition hover:bg-white/15 md:hidden"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+
+        {/* Mobile menu */}
+        <div
+          id="mobile-nav"
+          inert={!open}
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out md:hidden ${
+            open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <nav aria-label="Mobile" className="mx-auto w-[92%] pt-1 pb-5">
+              <ul className="flex flex-col gap-1">
+                {NAV_LINKS.map(link => {
+                  const isActive = link.href.split("#")[1] === activeId;
+
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={e => {
+                          handleSectionClick(e, link.href);
+                          setOpen(false);
+                        }}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`block rounded-2xl px-4 py-3 text-[0.9375rem] font-medium transition hover:bg-white/10 hover:text-white ${
+                          isActive ? "text-white" : "text-slate-200"
+                        }`}
+                      >
+                        <span
+                          className={`relative inline-block after:inset-x-0 after:-bottom-1 ${underline(isActive)}`}
+                        >
+                          {link.label}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
+    </>
   );
 };

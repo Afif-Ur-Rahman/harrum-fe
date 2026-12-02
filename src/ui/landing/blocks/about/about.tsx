@@ -5,7 +5,7 @@ export const About = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative scroll-mt-16 overflow-hidden py-20 sm:py-28"
+      className="relative scroll-mt-16 overflow-hidden py-12"
     >
       <div
         aria-hidden="true"
