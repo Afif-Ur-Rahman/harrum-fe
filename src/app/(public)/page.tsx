@@ -1,4 +1,4 @@
-import { About, Hero } from "@/ui/landing";
+import { About, Contact, Hero } from "@/ui/landing";
 import { SITE } from "@/ui/landing/constants";
 import { CONTACT_INFO, CONTACT_LINKS } from "@/utils/print/shared/constants";
 
@@ -61,6 +61,7 @@ export default function LandingPage() {
       />
       <Hero />
       <About />
+      <Contact />
     </main>
   );
 }
