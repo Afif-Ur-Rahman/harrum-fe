@@ -1,5 +1,5 @@
 import { PageLoader } from "@/components/loader";
-import { LandingHeader } from "@/ui/landing/blocks/header";
+import { LandingFooter, LandingHeader } from "@/ui/landing";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,6 +7,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <PageLoader />
       <LandingHeader />
       {children}
+      <LandingFooter />
     </div>
   );
 }

@@ -146,3 +146,41 @@ export const CONTACT = {
     facebook: CONTACT_INFO.facebook,
   },
 } as const;
+
+export const FOOTER = {
+  description:
+    "Premium unstitched cotton, wash & wear, latha, boski and shawl fabrics, plus perfumes and body sprays. Quality cloth, cut to your measure, at honest prices.",
+  quickLinks: [
+    { label: "Home", href: "/#home" },
+    { label: "Collections", href: "/#collections" },
+    { label: "About Us", href: "/#about" },
+    { label: "Contact Us", href: "/#contact" },
+  ],
+  products: ["Cotton", "Wash & Wear", "Latha", "Boski", "Shawls", "Perfumes", "Body Sprays"],
+  socialLinks: [
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      href: CONTACT_LINKS.whatsapp,
+    },
+    {
+      icon: Facebook,
+      label: "Facebook",
+      href: CONTACT_LINKS.facebook,
+    },
+    {
+      icon: Mail,
+      label: "Email",
+      href: CONTACT_LINKS.gmail,
+    },
+    {
+      icon: Phone,
+      label: "Call",
+      href: CONTACT_LINKS.phone,
+    },
+  ],
+  copyright: {
+    name: SITE.name,
+    message: "All rights reserved.",
+  },
+} as const;
