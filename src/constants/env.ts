@@ -7,6 +7,7 @@ const MODE = (process.env.MODE ?? "dev") as AppEnv;
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN ?? "Root_Domain";
 
 // Harrum service URLs
+const APP_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://harrum-cloth-house.vercel.app/";
 const API_URL = process.env.NEXT_APP_API_URL || "";
 
 // Cookies
@@ -24,6 +25,7 @@ export {
   APP_VERSION,
   MODE,
   ROOT_DOMAIN,
+  APP_URL,
   API_URL,
   USER_COOKIE,
   ACCESS_TOKEN_COOKIE,

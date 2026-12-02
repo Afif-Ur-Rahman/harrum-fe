@@ -1,11 +1,12 @@
 import "./globals.css";
+
 import { Theme } from "@radix-ui/themes";
 import { Poppins } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 
 import { DevLogger } from "@/components/dev-logger";
 import { NavigationLoaderProvider } from "@/components/layout";
-import { MODE } from "@/constants";
+import { APP_URL, MODE } from "@/constants";
 import { FormArrowKeyNavigation } from "@/lib/form-arrow-navigation";
 import { ServiceWorkerRegister } from "@/lib/sw-register";
 import { getAuthCookies } from "@/utils/cookies";
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const user = authCookies?.user;
 
   return {
+    metadataBase: new URL(APP_URL),
     title: `${!user || !token ? "" : `${user.username} - `}Harrum Cloth House`,
     description:
       "A modern clothing store web platform for managing products, customers, orders, and daily operations with ease.",

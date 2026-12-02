@@ -11,7 +11,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-svh w-screen items-center justify-center overflow-hidden"
+      className="relative flex min-h-svh w-full items-center justify-center overflow-hidden"
     >
       <Image
         src={HERO.image}
