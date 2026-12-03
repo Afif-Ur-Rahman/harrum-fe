@@ -1,5 +1,5 @@
-import { About, Contact, Hero } from "@/ui/landing";
-import { SITE } from "@/ui/landing/constants";
+import { About, Contact, Faq, Hero } from "@/ui/landing";
+import { FAQ, SITE } from "@/ui/landing/constants";
 import { CONTACT_INFO, CONTACT_LINKS } from "@/utils/print/shared/constants";
 
 import type { Metadata } from "next";
@@ -49,6 +49,15 @@ const jsonLd = {
       sameAs: [CONTACT_LINKS.facebook],
       address: { "@type": "PostalAddress", addressCountry: "PK" },
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      mainEntity: FAQ.items.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
   ],
 };
 
@@ -61,6 +70,7 @@ export default function LandingPage() {
       />
       <Hero />
       <About />
+      <Faq />
       <Contact />
     </main>
   );
