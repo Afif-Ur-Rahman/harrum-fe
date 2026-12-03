@@ -19,6 +19,7 @@ const underline = (isActive: boolean) =>
 
 export const LandingHeader = () => {
   const pathname = usePathname();
+
   const headerRef = useRef<HTMLElement>(null);
 
   const [scrolled, setScrolled] = useState(false);
@@ -111,6 +112,16 @@ export const LandingHeader = () => {
     window.history.replaceState(window.history.state, "", href);
   };
 
+  const isLinkActive = (href: string) => {
+    const sectionId = href.split("#")[1];
+
+    if (sectionId === "collections") {
+      return pathname.startsWith("/collections") || activeId === "collections";
+    }
+
+    return sectionId === activeId;
+  };
+
   const solid = scrolled || open;
 
   return (
@@ -145,7 +156,7 @@ export const LandingHeader = () => {
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map(link => {
-              const isActive = link.href.split("#")[1] === activeId;
+              const isActive = isLinkActive(link.href);
 
               return (
                 <Link
@@ -196,7 +207,7 @@ export const LandingHeader = () => {
             <nav aria-label="Mobile" className="mx-auto w-[92%] pt-1 pb-5">
               <ul className="flex flex-col gap-1">
                 {NAV_LINKS.map(link => {
-                  const isActive = link.href.split("#")[1] === activeId;
+                  const isActive = isLinkActive(link.href);
 
                   return (
                     <li key={link.href}>
