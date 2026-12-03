@@ -1,4 +1,4 @@
-import { About, Contact, Faq, Hero } from "@/ui/landing";
+import { About, Collections, Contact, Faq, Hero } from "@/ui/landing";
 import { FAQ, SITE } from "@/ui/landing/constants";
 import { CONTACT_INFO, CONTACT_LINKS } from "@/utils/print/shared/constants";
 
@@ -69,6 +69,7 @@ export default function LandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <Collections />
       <About />
       <Faq />
       <Contact />

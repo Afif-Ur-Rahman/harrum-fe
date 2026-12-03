@@ -14,14 +14,14 @@ const NO_AUTH_PATHS = [
   "/auth/forgot-password",
 ];
 
-const PUBLIC_PATHS = ["/", "/products", "/robots.txt", "/sitemap.xml"];
-
 const isPublicPath = (pathname: string) =>
   pathname === "/" ||
   pathname === "/robots.txt" ||
   pathname === "/sitemap.xml" ||
   pathname === "/products" ||
-  pathname.startsWith("/products/");
+  pathname.startsWith("/products/") ||
+  pathname === "/collections" ||
+  pathname.startsWith("/collections/");
 
 const PUBLIC_PWA_FILES = [
   "/sw.js",

@@ -53,6 +53,66 @@ export const HERO = {
   secondaryCta: { label: "Explore Collections", href: "/#collections" },
 } as const;
 
+export const COLLECTIONS = {
+  heading: "Our Collections",
+  tagline: "Find the Fabric That Fits You",
+  description:
+    "Browse our range of unstitched fabrics, shawls, perfumes and body sprays. Pick a collection to explore.",
+  items: [
+    {
+      slug: "cotton",
+      title: "Cotton",
+      stockType: "cotton",
+      image: "/images/collections/test.jpg",
+      description: "Soft, breathable everyday cloth that stays comfortable all season.",
+    },
+    {
+      slug: "wash-and-wear",
+      title: "Wash & Wear",
+      stockType: "wash_and_wear",
+      image: "/images/collections/test.jpg",
+      description: "Crisp, low-maintenance fabric that keeps its finish wash after wash.",
+    },
+    {
+      slug: "latha",
+      title: "Latha",
+      stockType: "latha",
+      image: "/images/collections/test.jpg",
+      description: "Light, smooth and cool, a summer favorite with a clean fall.",
+    },
+    {
+      slug: "boski",
+      title: "Boski",
+      stockType: "boski",
+      image: "/images/collections/test.jpg",
+      description: "Rich, silky texture with a graceful shine for special occasions.",
+    },
+    {
+      slug: "shawls",
+      title: "Shawls",
+      stockType: "shawl",
+      image: "/images/collections/test.jpg",
+      description: "Warm, elegant shawls to finish your winter look.",
+    },
+    {
+      slug: "perfumes",
+      title: "Perfumes",
+      stockType: "perfume",
+      image: "/images/collections/test.jpg",
+      description: "Signature fragrances with a lasting presence for every occasion.",
+    },
+    {
+      slug: "body-sprays",
+      title: "Body Sprays",
+      stockType: "body_spray",
+      image: "/images/collections/test.jpg",
+      description: "Fresh, light body sprays for everyday confidence.",
+    },
+  ],
+} as const;
+
+export type Collection = (typeof COLLECTIONS.items)[number];
+
 export const ABOUT = {
   heading: "About Us",
   tagline: "A Cloth House Built on Quality and Trust",
