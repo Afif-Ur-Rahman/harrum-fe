@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { CollectionsDesktopMenu, CollectionsMobileMenu } from "./collections-menu";
+
 import { NAV_LINKS, SHOP_LINK } from "../../constants";
 
 const SCROLL_THRESHOLD = 10;
@@ -15,6 +17,13 @@ const SECTION_IDS = NAV_LINKS.map(link => link.href.split("#")[1]);
 const underline = (isActive: boolean) =>
   `after:absolute after:bottom-[0.125rem] after:h-[2px] after:origin-left after:rounded-full after:bg-linear-to-r after:from-cyan-400 after:to-fuchsia-400 after:transition-transform after:duration-300 after:ease-in-out ${
     isActive ? "after:scale-x-100" : "after:scale-x-0"
+  }`;
+
+const isCollectionsLink = (href: string) => href.endsWith("#collections");
+
+const desktopItemClass = (isActive: boolean) =>
+  `relative inline-flex items-center rounded-xl px-4 py-2 text-[0.875rem] font-medium transition after:inset-x-[16%] hover:bg-white/10 hover:text-white ${underline(isActive)} ${
+    isActive ? "text-white" : "text-slate-200"
   }`;
 
 export const LandingHeader = () => {
@@ -158,15 +167,19 @@ export const LandingHeader = () => {
             {NAV_LINKS.map(link => {
               const isActive = isLinkActive(link.href);
 
+              if (isCollectionsLink(link.href)) {
+                return (
+                  <CollectionsDesktopMenu key={link.href} className={desktopItemClass(isActive)} />
+                );
+              }
+
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={e => handleSectionClick(e, link.href)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative rounded-xl px-4 py-2 text-[0.875rem] font-medium transition after:inset-x-[16%] hover:bg-white/10 hover:text-white ${underline(isActive)} ${
-                    isActive ? "text-white" : "text-slate-200"
-                  }`}
+                  className={desktopItemClass(isActive)}
                 >
                   {link.label}
                 </Link>
@@ -203,12 +216,25 @@ export const LandingHeader = () => {
             open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           }`}
         >
-          <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="mx-auto w-[92%] pt-1 pb-5">
+          <div className="min-h-0 overflow-y-auto">
+            <nav
+              aria-label="Mobile"
+              className="mx-auto max-h-[calc(100svh-4rem)] w-[92%] pt-1 pb-5"
+            >
               <ul className="flex flex-col gap-1">
                 {NAV_LINKS.map(link => {
                   const isActive = isLinkActive(link.href);
 
+                  if (isCollectionsLink(link.href)) {
+                    return (
+                      <li key={link.href}>
+                        <CollectionsMobileMenu
+                          isActive={isActive}
+                          onNavigate={() => setOpen(false)}
+                        />
+                      </li>
+                    );
+                  }
                   return (
                     <li key={link.href}>
                       <Link
