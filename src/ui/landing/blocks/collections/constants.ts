@@ -22,7 +22,35 @@ export type CollectionEntry = CollectionItem | CollectionGroup;
 export const isCollectionGroup = (entry: CollectionEntry): entry is CollectionGroup =>
   "items" in entry;
 
-export const getCollectionHref = (slug: string) => `/collections/${slug}`;
+const COLLECTION_QUERY_MAP: Record<string, string> = {
+  winter: "winter",
+  summer: "summer",
+  all: "all-seasons",
+};
+
+const CATEGORY_QUERY_MAP: Record<string, string> = {
+  cotton: "cotton",
+  wash_and_wear: "wash-and-wear",
+  latha: "latha",
+  boski: "silk",
+};
+
+export const getCollectionHref = (slug: string) => {
+  const collection = COLLECTIONS.items.find(item => item.slug === slug);
+
+  if (!collection?.season || !collection.stockType) {
+    return "/collections";
+  }
+
+  const collectionQuery = COLLECTION_QUERY_MAP[collection.season];
+  const categoryQuery = CATEGORY_QUERY_MAP[collection.stockType];
+
+  if (!collectionQuery || !categoryQuery) {
+    return "/collections";
+  }
+
+  return `/collections?collection=${collectionQuery}&category=${categoryQuery}`;
+};
 
 const COLLECTION_ENTRIES: CollectionEntry[] = [
   {

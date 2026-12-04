@@ -13,3 +13,4 @@ export * from "./vendors";
 export * from "./bills";
 export * from "./expenses";
 export * from "./permissions";
+export * from "./posts";
