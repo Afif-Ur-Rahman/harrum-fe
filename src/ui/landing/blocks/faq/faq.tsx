@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { CONTACT_LINKS } from "@/utils/print/shared/constants";
 
-import { FAQ } from "../../constants";
+import { FAQ } from "./constants";
 
 export const Faq = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

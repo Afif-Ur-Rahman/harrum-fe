@@ -1,4 +1,4 @@
-import { ABOUT } from "../../constants";
+import { ABOUT } from "./constants";
 
 export const About = () => {
   return (

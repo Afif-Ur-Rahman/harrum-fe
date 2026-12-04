@@ -1,4 +1,4 @@
-import { COLLECTIONS, SITE } from "@/ui/landing/constants";
+import { COLLECTIONS, SITE } from "@/ui/landing";
 
 import type { MetadataRoute } from "next";
 

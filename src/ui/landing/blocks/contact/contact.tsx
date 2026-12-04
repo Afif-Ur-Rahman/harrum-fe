@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { CONTACT_LINKS } from "@/utils/print/shared/constants";
 
-import { CONTACT } from "../../constants";
+import { CONTACT } from "./constants";
 
 const inputClass =
   "w-full rounded-2xl border border-white/10 bg-white/8 px-4 py-3 text-[0.9375rem] text-white placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20";

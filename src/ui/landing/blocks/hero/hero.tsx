@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { HERO } from "./constants";
 import { HeroVideo } from "./hero-video";
-
-import { HERO } from "../../constants";
 
 export const Hero = () => {
   return (

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { CONTACT_INFO, CONTACT_LINKS } from "@/utils/print/shared/constants";
 
-import { FOOTER, SHOP_LINK, SITE } from "../../constants";
+import { FOOTER, SHOP_LINK, SITE } from "./constants";
 
 const currentYear = new Date().getFullYear();
 

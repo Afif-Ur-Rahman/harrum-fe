@@ -1,5 +1,4 @@
-import { About, Collections, Contact, Faq, Hero } from "@/ui/landing";
-import { FAQ, SITE } from "@/ui/landing/constants";
+import { About, Collections, Contact, FAQ, Faq, Hero, SITE } from "@/ui/landing";
 import { CONTACT_INFO, CONTACT_LINKS } from "@/utils/print/shared/constants";
 
 import type { Metadata } from "next";

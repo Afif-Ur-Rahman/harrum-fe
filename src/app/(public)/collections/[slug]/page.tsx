@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CommingSoon } from "@/components/comming-soon";
-import { COLLECTIONS, SITE } from "@/ui/landing/constants";
+import { COLLECTIONS, SITE } from "@/ui/landing";
 
 import type { Metadata } from "next";
 

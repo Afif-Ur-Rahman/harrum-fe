@@ -7,8 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { CollectionsDesktopMenu, CollectionsMobileMenu } from "./collections-menu";
-
-import { NAV_LINKS, SHOP_LINK } from "../../constants";
+import { NAV_LINKS, SHOP_LINK } from "./constants";
 
 const SCROLL_THRESHOLD = 10;
 

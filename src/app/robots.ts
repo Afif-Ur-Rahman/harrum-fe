@@ -1,4 +1,4 @@
-import { SITE } from "@/ui/landing/constants";
+import { SITE } from "@/ui/landing";
 
 import type { MetadataRoute } from "next";
 

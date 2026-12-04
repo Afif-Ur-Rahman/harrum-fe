@@ -3,9 +3,7 @@ import Image from "next/image";
 
 import { NavigationLink } from "@/components/navigation-link";
 
-import { COLLECTIONS, getCollectionHref, isCollectionGroup } from "../../constants";
-
-import type { CollectionEntry } from "../../constants";
+import { CollectionEntry, COLLECTIONS, getCollectionHref, isCollectionGroup } from "./constants";
 
 const shellClass =
   "group relative block aspect-4/3 overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 focus-within:-translate-y-1 focus-within:border-cyan-300/50 sm:aspect-4/5";

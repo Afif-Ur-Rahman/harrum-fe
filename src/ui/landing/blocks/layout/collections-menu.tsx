@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { NavigationLink } from "@/components/navigation-link";
 
-import { COLLECTION_MENU, getCollectionHref, isMenuGroup } from "../../constants";
+import { COLLECTION_MENU, getCollectionHref, isMenuGroup } from "../collections/constants";
 
 interface CollapseProps {
   open: boolean;
