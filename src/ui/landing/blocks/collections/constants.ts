@@ -1,78 +1,70 @@
-export type CollectionSeason = "winter" | "summer" | "all";
-
 export interface CollectionItem {
-  slug: string;
+  _id: string;
   label: string;
   title: string;
   stockType: string;
-  season?: CollectionSeason;
+  type: string;
   image: string;
   description: string;
 }
 
 export interface CollectionGroup {
   label: string;
+  collection: string;
   image: string;
   description: string;
   items: CollectionItem[];
 }
-
-export type CollectionEntry = CollectionItem | CollectionGroup;
-
-export const isCollectionGroup = (entry: CollectionEntry): entry is CollectionGroup =>
-  "items" in entry;
-
-const COLLECTION_QUERY_MAP: Record<string, string> = {
-  winter: "winter",
-  summer: "summer",
-  all: "all-seasons",
-};
 
 const CATEGORY_QUERY_MAP: Record<string, string> = {
   cotton: "cotton",
   wash_and_wear: "wash-and-wear",
   latha: "latha",
   boski: "silk",
+  shawl: "shawl",
+  perfume: "perfume",
+  body_spray: "body-spray",
 };
+
+export const getCollectionGroupHref = (group: CollectionGroup) =>
+  `/collections/${group.collection}`;
 
 export const getCollectionHref = (slug: string) => {
-  const collection = COLLECTIONS.items.find(item => item.slug === slug);
+  const item = COLLECTIONS.items.find(entry => entry._id === slug);
 
-  if (!collection?.season || !collection.stockType) {
+  if (!item) {
     return "/collections";
   }
 
-  const collectionQuery = COLLECTION_QUERY_MAP[collection.season];
-  const categoryQuery = CATEGORY_QUERY_MAP[collection.stockType];
+  const categoryQuery = CATEGORY_QUERY_MAP[item.stockType];
 
-  if (!collectionQuery || !categoryQuery) {
-    return "/collections";
-  }
-
-  return `/collections?collection=${collectionQuery}&category=${categoryQuery}`;
+  return categoryQuery
+    ? `/collections/${item.type}?category=${categoryQuery}`
+    : `/collections/${item.type}`;
 };
 
-const COLLECTION_ENTRIES: CollectionEntry[] = [
+const COLLECTION_ENTRIES: CollectionGroup[] = [
   {
     label: "Winter",
+    collection: "winter",
     image: "/images/collections/test.jpg",
     description: "Warm-weather-proof cloth with a fuller hand for the colder months.",
     items: [
       {
-        slug: "winter-cotton",
+        _id: "winter-cotton",
         label: "Cotton",
         title: "Winter Cotton",
         stockType: "cotton",
-        season: "winter",
+        type: "winter",
         image: "/images/collections/test.jpg",
         description: "Soft, breathable cotton with a heavier hand for the colder months.",
       },
       {
-        slug: "winter-wash-and-wear",
+        _id: "winter-wash-and-wear",
         label: "Wash & Wear",
         title: "Winter Wash & Wear",
         stockType: "wash_and_wear",
-        season: "winter",
+        type: "winter",
         image: "/images/collections/test.jpg",
         description: "Crisp, low-maintenance fabric that holds its finish all winter.",
       },
@@ -80,24 +72,25 @@ const COLLECTION_ENTRIES: CollectionEntry[] = [
   },
   {
     label: "Summer",
+    collection: "summer",
     image: "/images/collections/test.jpg",
     description: "Light, airy cloth that keeps you cool through the heat.",
     items: [
       {
-        slug: "summer-cotton",
+        _id: "summer-cotton",
         label: "Cotton",
         title: "Summer Cotton",
         stockType: "cotton",
-        season: "summer",
+        type: "summer",
         image: "/images/collections/test.jpg",
         description: "Light, airy cotton that keeps you cool through the heat.",
       },
       {
-        slug: "summer-wash-and-wear",
+        _id: "summer-wash-and-wear",
         label: "Wash & Wear",
         title: "Summer Wash & Wear",
         stockType: "wash_and_wear",
-        season: "summer",
+        type: "summer",
         image: "/images/collections/test.jpg",
         description: "Lightweight wash & wear that stays fresh and crease-resistant.",
       },
@@ -105,52 +98,107 @@ const COLLECTION_ENTRIES: CollectionEntry[] = [
   },
   {
     label: "All Seasons",
+    collection: "all-seasons",
     image: "/images/collections/test.jpg",
     description: "Fabrics that look and feel right whatever the weather.",
     items: [
       {
-        slug: "all-seasons-latha",
+        _id: "all-seasons-latha",
         label: "Latha",
         title: "Latha",
         stockType: "latha",
-        season: "all",
+        type: "all-seasons",
         image: "/images/collections/test.jpg",
         description: "Light, smooth and cool, a favorite with a clean fall.",
       },
       {
-        slug: "all-seasons-boski",
+        _id: "all-seasons-boski",
         label: "Boski",
         title: "Boski",
         stockType: "boski",
-        season: "all",
+        type: "all-seasons",
         image: "/images/collections/test.jpg",
         description: "Rich, silky texture with a graceful shine for special occasions.",
       },
     ],
   },
   {
-    slug: "shawls",
     label: "Shawls",
-    title: "Shawls",
-    stockType: "shawl",
+    collection: "shawls",
     image: "/images/collections/test.jpg",
     description: "Warm, elegant shawls to finish your winter look.",
+    items: [
+      {
+        _id: "shawls-wool",
+        label: "Wool",
+        title: "Wool Shawls",
+        stockType: "shawl",
+        type: "shawls",
+        image: "/images/collections/test.jpg",
+        description: "Warm, soft wool shawls built for the coldest days.",
+      },
+      {
+        _id: "shawls-embroidered",
+        label: "Embroidered",
+        title: "Embroidered Shawls",
+        stockType: "shawl",
+        type: "shawls",
+        image: "/images/collections/test.jpg",
+        description: "Fine embroidered shawls for events and special occasions.",
+      },
+    ],
   },
   {
-    slug: "perfumes",
     label: "Perfumes",
-    title: "Perfumes",
-    stockType: "perfume",
+    collection: "perfumes",
     image: "/images/collections/test.jpg",
     description: "Signature fragrances with a lasting presence for every occasion.",
+    items: [
+      {
+        _id: "perfumes-men",
+        label: "For Men",
+        title: "Perfumes for Men",
+        stockType: "perfume",
+        type: "perfumes",
+        image: "/images/collections/test.jpg",
+        description: "Bold, long-lasting fragrances for men.",
+      },
+      {
+        _id: "perfumes-women",
+        label: "For Women",
+        title: "Perfumes for Women",
+        stockType: "perfume",
+        type: "perfumes",
+        image: "/images/collections/test.jpg",
+        description: "Elegant, lasting fragrances for women.",
+      },
+    ],
   },
   {
-    slug: "body-sprays",
     label: "Body Spray",
-    title: "Body Spray",
-    stockType: "body_spray",
+    collection: "body-sprays",
     image: "/images/collections/test.jpg",
     description: "Fresh, light body sprays for everyday confidence.",
+    items: [
+      {
+        _id: "body-sprays-men",
+        label: "For Men",
+        title: "Body Spray for Men",
+        stockType: "body_spray",
+        type: "body-sprays",
+        image: "/images/collections/test.jpg",
+        description: "Fresh, energetic body sprays for men.",
+      },
+      {
+        _id: "body-sprays-women",
+        label: "For Women",
+        title: "Body Spray for Women",
+        stockType: "body_spray",
+        type: "body-sprays",
+        image: "/images/collections/test.jpg",
+        description: "Light, fresh body sprays for women.",
+      },
+    ],
   },
 ];
 
@@ -160,7 +208,7 @@ export const COLLECTIONS = {
   description:
     "Browse our range of unstitched fabrics, shawls, perfumes and body sprays. Pick a collection to explore.",
   entries: COLLECTION_ENTRIES,
-  items: COLLECTION_ENTRIES.flatMap(entry => (isCollectionGroup(entry) ? entry.items : [entry])),
+  items: COLLECTION_ENTRIES.flatMap(group => group.items),
 };
 
 export type Collection = CollectionItem;
@@ -180,11 +228,7 @@ export type CollectionMenuItem = CollectionMenuLeaf | CollectionMenuGroup;
 export const isMenuGroup = (item: CollectionMenuItem): item is CollectionMenuGroup =>
   "items" in item;
 
-export const COLLECTION_MENU: CollectionMenuItem[] = COLLECTION_ENTRIES.map(entry =>
-  isCollectionGroup(entry)
-    ? {
-        label: entry.label,
-        items: entry.items.map(({ label, slug }) => ({ label, slug })),
-      }
-    : { label: entry.label, slug: entry.slug },
-);
+export const COLLECTION_MENU: CollectionMenuItem[] = COLLECTION_ENTRIES.map(group => ({
+  label: group.label,
+  items: group.items.map(({ label, _id }) => ({ label, slug: _id })),
+}));

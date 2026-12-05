@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { NavigationLink } from "@/components/navigation-link";
 
-import { CollectionEntry, COLLECTIONS, getCollectionHref, isCollectionGroup } from "./constants";
+import { CollectionGroup, COLLECTIONS, getCollectionGroupHref } from "./constants";
 
 const shellClass =
   "group relative block aspect-4/3 overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 focus-within:-translate-y-1 focus-within:border-cyan-300/50 sm:aspect-4/5";
@@ -28,57 +28,22 @@ const CardMedia = ({ image, label }: { image: string; label: string }) => (
   </>
 );
 
-const CollectionCard = ({ entry }: { entry: CollectionEntry }) => {
-  if (isCollectionGroup(entry)) {
-    return (
-      <div className={shellClass}>
-        <CardMedia image={entry.image} label={entry.label} />
-
-        <div className="absolute inset-x-0 bottom-0 p-3">
-          <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-md transition-colors duration-300 group-focus-within:bg-slate-950/80 group-hover:bg-slate-950/80">
-            <h3 className="text-lg font-semibold text-white">{entry.label}</h3>
-
-            <div className={revealClass}>
-              <div className="overflow-hidden">
-                <p className="mt-2 text-sm leading-6 text-slate-300">{entry.description}</p>
-              </div>
-            </div>
-
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {entry.items.map(item => (
-                <li key={item.slug}>
-                  <NavigationLink
-                    href={getCollectionHref(item.slug)}
-                    aria-label={`Explore ${item.title}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20 hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400/40 focus-visible:outline-none"
-                  >
-                    {item.label}
-                    <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                  </NavigationLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+const CollectionCard = ({ group }: { group: CollectionGroup }) => {
   return (
     <NavigationLink
-      href={getCollectionHref(entry.slug)}
-      aria-label={`Explore ${entry.title} collection`}
+      href={getCollectionGroupHref(group)}
+      aria-label={`Explore ${group.label} collection`}
       className={`${shellClass} focus-visible:-translate-y-1 focus-visible:border-cyan-300/50 focus-visible:ring-2 focus-visible:ring-cyan-400/40 focus-visible:outline-none`}
     >
-      <CardMedia image={entry.image} label={entry.label} />
+      <CardMedia image={group.image} label={group.label} />
 
       <div className="absolute inset-x-0 bottom-0 p-3">
         <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-md transition-colors duration-300 group-hover:bg-slate-950/80 group-focus-visible:bg-slate-950/80">
-          <h3 className="text-lg font-semibold text-white">{entry.label}</h3>
+          <h3 className="text-lg font-semibold text-white">{group.label}</h3>
 
           <div className={revealClass}>
             <div className="overflow-hidden">
-              <p className="mt-2 text-sm leading-6 text-slate-300">{entry.description}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">{group.description}</p>
 
               <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300">
                 Explore collection
@@ -124,12 +89,12 @@ export const Collections = () => {
         </div>
 
         <ul className="mt-10 flex flex-wrap justify-center gap-4">
-          {COLLECTIONS.entries.map(entry => (
+          {COLLECTIONS.entries.map(group => (
             <li
-              key={entry.label}
+              key={group.label}
               className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
             >
-              <CollectionCard entry={entry} />
+              <CollectionCard group={group} />
             </li>
           ))}
         </ul>

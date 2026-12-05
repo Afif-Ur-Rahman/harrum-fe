@@ -1,7 +1,16 @@
-export type CollectionSeason = "winter" | "summer" | "all-seasons";
+export type CollectionSeason =
+  "winter" | "summer" | "all-seasons" | "shawls" | "perfumes" | "body-sprays";
 
 export type CollectionCategory =
-  "cotton" | "wash-and-wear" | "latha" | "khaddar" | "linen" | "silk";
+  | "cotton"
+  | "wash-and-wear"
+  | "latha"
+  | "khaddar"
+  | "linen"
+  | "silk"
+  | "shawl"
+  | "perfume"
+  | "body-spray";
 
 export interface PostVariant {
   stockVariantId: string;
@@ -34,4 +43,25 @@ export interface CollectionPostFilters {
 export interface CollectionPostResponse {
   message: string;
   data: CollectionPost[];
+}
+
+export interface CollectionPostsParams {
+  category?: string;
+}
+
+export interface CollectionPostsData {
+  collection: { slug: string; label: string };
+  categories: CollectionCategory[];
+  posts: CollectionPost[];
+}
+
+export interface CollectionPostsResponse {
+  message: string;
+  data: CollectionPostsData;
+}
+
+export interface ResponseForCollectionPosts {
+  state: boolean;
+  data?: CollectionPostsResponse;
+  error?: string;
 }

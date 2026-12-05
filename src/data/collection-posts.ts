@@ -19,7 +19,25 @@ const SILK_CARE_INSTRUCTIONS = [
   "Store in a cool, dry place",
 ];
 
-const createVariants = (postId: string, colors: string[]): CollectionPost["variants"] =>
+const SHAWL_CARE_INSTRUCTIONS = [
+  "Dry clean recommended",
+  "Hand wash gently in cold water",
+  "Do not wring or twist",
+  "Dry flat in shade",
+];
+
+const FRAGRANCE_CARE_INSTRUCTIONS = [
+  "Store in a cool, dry place",
+  "Keep away from direct sunlight",
+  "Do not spray on delicate fabrics",
+  "Keep the cap closed after use",
+];
+
+const createVariants = (
+  postId: string,
+  colors: string[],
+  size = "Unstitched",
+): CollectionPost["variants"] =>
   colors.map((color, index) => ({
     stockVariantId: `${postId}-variant-${index + 1}`,
     media: [
@@ -27,7 +45,7 @@ const createVariants = (postId: string, colors: string[]): CollectionPost["varia
       `https://placehold.co/800x1000/0f172a/cbd5e1?text=${encodeURIComponent(`${color} - Detail`)}`,
     ],
     color,
-    size: "Unstitched",
+    size,
   }));
 
 export const COLLECTION_POSTS: CollectionPost[] = [
@@ -221,6 +239,97 @@ export const COLLECTION_POSTS: CollectionPost[] = [
     createdAt: "2026-12-01T12:15:00.000Z",
     updatedAt: "2026-12-01T12:15:00.000Z",
   },
+  {
+    _id: "post-shawls-1",
+    slug: "classic-wool-shawl",
+    title: "Classic Wool Shawl",
+    description: "A soft, warm wool shawl with a clean finish, made for the coldest winter days.",
+    stockId: "stock-shawls-1",
+    price: 5450,
+    collection: "shawls",
+    category: "shawl",
+    extraCutting: false,
+    careInstructions: SHAWL_CARE_INSTRUCTIONS,
+    variants: createVariants("post-shawls-1", ["Camel", "Charcoal", "Maroon"], "Standard"),
+    createdAt: "2026-12-01T13:00:00.000Z",
+    updatedAt: "2026-12-01T13:00:00.000Z",
+  },
+  {
+    _id: "post-shawls-2",
+    slug: "embroidered-festive-shawl",
+    title: "Embroidered Festive Shawl",
+    description: "A fine embroidered shawl that adds an elegant finish to formal and festive wear.",
+    stockId: "stock-shawls-2",
+    price: 7250,
+    collection: "shawls",
+    category: "shawl",
+    extraCutting: false,
+    careInstructions: SHAWL_CARE_INSTRUCTIONS,
+    variants: createVariants("post-shawls-2", ["Black", "Emerald"], "Standard"),
+    createdAt: "2026-12-01T13:05:00.000Z",
+    updatedAt: "2026-12-01T13:05:00.000Z",
+  },
+  {
+    _id: "post-perfumes-1",
+    slug: "oud-signature-perfume",
+    title: "Oud Signature Perfume",
+    description:
+      "A deep, long-lasting oud fragrance with a warm woody base for evenings and events.",
+    stockId: "stock-perfumes-1",
+    price: 3950,
+    collection: "perfumes",
+    category: "perfume",
+    extraCutting: false,
+    careInstructions: FRAGRANCE_CARE_INSTRUCTIONS,
+    variants: createVariants("post-perfumes-1", ["50ml", "100ml"], "Bottle"),
+    createdAt: "2026-12-01T14:00:00.000Z",
+    updatedAt: "2026-12-01T14:00:00.000Z",
+  },
+  {
+    _id: "post-perfumes-2",
+    slug: "fresh-citrus-perfume",
+    title: "Fresh Citrus Perfume",
+    description: "A bright citrus fragrance with a clean finish, light enough for everyday wear.",
+    stockId: "stock-perfumes-2",
+    price: 3250,
+    collection: "perfumes",
+    category: "perfume",
+    extraCutting: false,
+    careInstructions: FRAGRANCE_CARE_INSTRUCTIONS,
+    variants: createVariants("post-perfumes-2", ["50ml", "100ml"], "Bottle"),
+    createdAt: "2026-12-01T14:05:00.000Z",
+    updatedAt: "2026-12-01T14:05:00.000Z",
+  },
+  {
+    _id: "post-body-sprays-1",
+    slug: "energy-body-spray",
+    title: "Energy Body Spray",
+    description: "A fresh, energetic body spray that keeps you feeling confident through the day.",
+    stockId: "stock-body-sprays-1",
+    price: 1250,
+    collection: "body-sprays",
+    category: "body-spray",
+    extraCutting: false,
+    careInstructions: FRAGRANCE_CARE_INSTRUCTIONS,
+    variants: createVariants("post-body-sprays-1", ["150ml", "200ml"], "Can"),
+    createdAt: "2026-12-01T15:00:00.000Z",
+    updatedAt: "2026-12-01T15:00:00.000Z",
+  },
+  {
+    _id: "post-body-sprays-2",
+    slug: "light-floral-body-spray",
+    title: "Light Floral Body Spray",
+    description: "A soft floral body spray with a light, fresh scent for everyday use.",
+    stockId: "stock-body-sprays-2",
+    price: 1150,
+    collection: "body-sprays",
+    category: "body-spray",
+    extraCutting: false,
+    careInstructions: FRAGRANCE_CARE_INSTRUCTIONS,
+    variants: createVariants("post-body-sprays-2", ["150ml", "200ml"], "Can"),
+    createdAt: "2026-12-01T15:05:00.000Z",
+    updatedAt: "2026-12-01T15:05:00.000Z",
+  },
 ];
 
 export const getCollectionPosts = (collection: CollectionSeason) =>
@@ -258,6 +367,9 @@ export const COLLECTION_LABELS: Record<CollectionSeason, string> = {
   winter: "Winter",
   summer: "Summer",
   "all-seasons": "All Seasons",
+  shawls: "Shawls",
+  perfumes: "Perfumes",
+  "body-sprays": "Body Spray",
 };
 
 export const CATEGORY_LABELS: Record<CollectionCategory, string> = {
@@ -267,4 +379,7 @@ export const CATEGORY_LABELS: Record<CollectionCategory, string> = {
   khaddar: "Khaddar",
   linen: "Linen",
   silk: "Silk",
+  shawl: "Shawl",
+  perfume: "Perfume",
+  "body-spray": "Body Spray",
 };
