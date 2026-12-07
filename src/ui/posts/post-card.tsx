@@ -21,7 +21,7 @@ export const CollectionPostCard = ({ post }: CollectionPostCardProps) => {
 
   return (
     <Link
-      href={`/collections/post/${post.slug}`}
+      href={`/collections/product/${post.slug}`}
       className="group block overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60 transition hover:border-cyan-500/50"
     >
       <div className="relative aspect-4/5 w-full overflow-hidden bg-slate-950">

@@ -1,3 +1,4 @@
+import { COLLECTION_POSTS } from "@/data/collection-posts";
 import { COLLECTIONS, SITE } from "@/ui/landing";
 
 import type { MetadataRoute } from "next";
@@ -10,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE.url}/collections/${collection}`,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...COLLECTION_POSTS.map(post => ({
+      url: `${SITE.url}/collections/product/${post.slug}`,
+      lastModified: post.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
   ];
 }

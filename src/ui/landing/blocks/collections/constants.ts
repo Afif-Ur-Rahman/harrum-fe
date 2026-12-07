@@ -89,7 +89,6 @@ export const isMenuGroup = (item: CollectionMenuItem): item is CollectionMenuGro
 export const COLLECTION_MENU: CollectionMenuItem[] = COLLECTION_ENTRIES.map(group => {
   const href = getCollectionGroupHref(group);
 
-  // Single-category collections (shawls, perfumes, body sprays) link straight through
   if (group.categories.length <= 1) {
     return { label: group.label, href };
   }
@@ -98,7 +97,6 @@ export const COLLECTION_MENU: CollectionMenuItem[] = COLLECTION_ENTRIES.map(grou
     label: group.label,
     href,
     items: [
-      { label: `${group.label}`, href },
       ...group.categories.map(category => ({
         label: CATEGORY_LABELS[category],
         href: getCollectionCategoryHref(group.collection, category),

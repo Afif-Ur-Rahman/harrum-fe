@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { getPostsByCollection } from "@/api/api-call/collections";
 import { CATEGORY_LABELS } from "@/data/collection-posts";
 import type { CollectionCategory } from "@/types";
-import { COLLECTIONS, CollectionPostCard } from "@/ui/landing";
+import { COLLECTIONS } from "@/ui/landing";
+import { CollectionPostCard } from "@/ui/posts";
 import { cn } from "@/utils";
 
 interface CollectionPageProps {
