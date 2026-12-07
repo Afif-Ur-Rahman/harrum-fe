@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { NavigationLink } from "@/components/navigation-link";
 
-import { COLLECTION_MENU, getCollectionHref, isMenuGroup } from "../collections/constants";
+import { COLLECTION_MENU, isMenuGroup } from "../collections/constants";
 
 interface CollapseProps {
   open: boolean;
@@ -66,12 +66,8 @@ const CollectionsAccordion = ({ className, onNavigate }: CollectionsAccordionPro
               <Collapse open={isOpen} id={panelId}>
                 <ul className="ml-4 border-l border-white/10 pl-2">
                   {item.items.map(leaf => (
-                    <li key={leaf.slug}>
-                      <NavigationLink
-                        href={getCollectionHref(leaf.slug)}
-                        onClick={onNavigate}
-                        className={linkClass}
-                      >
+                    <li key={leaf.href}>
+                      <NavigationLink href={leaf.href} onClick={onNavigate} className={linkClass}>
                         {leaf.label}
                       </NavigationLink>
                     </li>
@@ -83,9 +79,9 @@ const CollectionsAccordion = ({ className, onNavigate }: CollectionsAccordionPro
         }
 
         return (
-          <li key={item.slug}>
+          <li key={item.href}>
             <NavigationLink
-              href={getCollectionHref(item.slug)}
+              href={item.href}
               onClick={onNavigate}
               className={`${linkClass} text-slate-200`}
             >

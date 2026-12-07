@@ -52,7 +52,7 @@ const CollectionPosts = async ({
   category,
 }: {
   collection: string;
-  category?: string;
+  category?: CollectionCategory;
 }) => {
   const response = await getPostsByCollection(collection, { category });
 
@@ -88,8 +88,8 @@ const CollectionPosts = async ({
               All
             </Link>
 
-            {categories.map((item, index) => (
-              <Link key={index} href={buildHref(item)} className={pillClass(category === item)}>
+            {categories.map(item => (
+              <Link key={item} href={buildHref(item)} className={pillClass(category === item)}>
                 {CATEGORY_LABELS[item]}
               </Link>
             ))}
@@ -131,7 +131,11 @@ const CollectionPage = async ({ params, searchParams }: CollectionPageProps) => 
 
   if (!group) notFound();
 
-  const activeCategory = category as CollectionCategory | undefined;
+  // Ignore unknown category values instead of showing an empty page or "undefined" heading
+  const activeCategory =
+    category && Object.hasOwn(CATEGORY_LABELS, category)
+      ? (category as CollectionCategory)
+      : undefined;
 
   const heading = [group.label, activeCategory ? CATEGORY_LABELS[activeCategory] : null]
     .filter(Boolean)
@@ -152,8 +156,8 @@ const CollectionPage = async ({ params, searchParams }: CollectionPageProps) => 
         <p className="max-w-2xl text-sm text-slate-400">{group.description}</p>
       </header>
 
-      <Suspense key={category ?? "all"} fallback={<PostsSkeleton />}>
-        <CollectionPosts collection={collection} category={category} />
+      <Suspense key={activeCategory ?? "all"} fallback={<PostsSkeleton />}>
+        <CollectionPosts collection={collection} category={activeCategory} />
       </Suspense>
     </main>
   );
