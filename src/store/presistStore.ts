@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { User, Stock, Employees, Order, Vendor, Customer } from "@/types";
+import { User, Stock, Employees, Order, Vendor, Customer, LeadsType } from "@/types";
 
 import { zustandStorage } from "./storage/storage";
 
@@ -52,6 +52,11 @@ interface AuthState {
   updateCustomerById: (customer: Customer) => void;
   removeCustomerById: (id: string) => void;
   resetCustomers: () => void;
+
+  // ── Leads ──────────────────────────────────────────────
+  leads: LeadsType[];
+  setLeads: (leads: LeadsType[]) => void;
+  updateLead: (id: string) => void;
 }
 
 export const usePersistStore = create<AuthState>()(
@@ -141,6 +146,14 @@ export const usePersistStore = create<AuthState>()(
           customers: state.customers.filter(c => c._id !== id),
         })),
       resetCustomers: () => set({ customers: [], customersLoaded: false }),
+
+      // ── Leads ─────────────────────────────────────────
+      leads: [],
+      setLeads: leads => set({ leads }),
+      updateLead: id =>
+        set(state => ({
+          leads: state.leads.map(l => (l._id === id ? { ...l, isContacted: !l.isContacted } : l)),
+        })),
     }),
     {
       name: "auth",
