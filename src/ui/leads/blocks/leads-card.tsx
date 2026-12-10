@@ -1,4 +1,4 @@
-import { Mail, Phone, MessageSquare, CheckCircle2, Circle, Loader2 } from "lucide-react";
+import { Phone, MessageSquare, CheckCircle2, Circle, Loader2 } from "lucide-react";
 import { useMemo, useState, useEffect } from "react";
 
 import { LeadsType } from "@/types/leads";
@@ -16,11 +16,9 @@ const useColumnCount = () => {
   useEffect(() => {
     const update = () => {
       const width = window.innerWidth;
-      if (width < 640)
-        setCount(1); // default
-      else if (width < 1024)
-        setCount(2); // sm
-      else setCount(3); // lg
+      if (width < 640) setCount(1);
+      else if (width < 1024) setCount(2);
+      else setCount(3);
     };
 
     update();
@@ -30,6 +28,14 @@ const useColumnCount = () => {
 
   return count;
 };
+
+const getInitials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() ?? "")
+    .join("");
 
 export const LeadCard = ({ leads, leadId, handleUpdateLead }: LeadCardProps) => {
   const numColumns = useColumnCount();
@@ -49,14 +55,20 @@ export const LeadCard = ({ leads, leadId, handleUpdateLead }: LeadCardProps) => 
 
   const renderLead = (lead: LeadsType) => (
     <div key={lead._id} className="mb-4">
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/8 p-5 shadow-2xl shadow-black/20 transition-all hover:border-[#DAB025] hover:bg-white/10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(218,176,37,0.10),transparent_32%)]" />
+      <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/8 shadow-2xl shadow-black/20 transition-all hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-white/10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.10),transparent_38%)]" />
+        <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-1 bg-linear-to-b from-cyan-500 via-blue-500 to-fuchsia-500" />
 
-        <div className="relative z-10">
+        <div className="relative z-10 p-5">
           <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="font-semibold text-white">{lead.name}</h3>
-              <p className="text-xs text-slate-400">{getRelativeTime(lead.createdAt)}</p>
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-400/10 text-sm font-bold text-cyan-300">
+                {getInitials(lead.name)}
+              </div>
+              <div>
+                <h3 className="font-semibold text-white">{lead.name}</h3>
+                <p className="text-xs text-slate-400">{getRelativeTime(lead.createdAt)}</p>
+              </div>
             </div>
 
             <button
@@ -64,7 +76,7 @@ export const LeadCard = ({ leads, leadId, handleUpdateLead }: LeadCardProps) => 
               disabled={isUpdating(lead._id)}
               className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
                 lead.isContacted
-                  ? "border-[#DAB025]/20 bg-[#DAB025]/10 text-[#DAB025] hover:bg-[#DAB025]/20"
+                  ? "border-cyan-300/20 bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20"
                   : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -79,19 +91,29 @@ export const LeadCard = ({ leads, leadId, handleUpdateLead }: LeadCardProps) => 
             </button>
           </div>
 
-          <div className="mt-4 space-y-2 text-sm text-slate-300">
-            <div className="flex items-center gap-2">
-              <Mail size={14} className="shrink-0 text-[#DAB025]" />
-              <span className="truncate">{lead.email}</span>
+          <div className="mt-4 space-y-3 text-sm">
+            <div>
+              <p className="mb-1 text-[0.65rem] font-medium tracking-wider text-slate-500 uppercase">
+                Phone
+              </p>
+              <a
+                href={`tel:${lead.phone}`}
+                className="flex items-center gap-2 text-slate-200 transition hover:text-cyan-300"
+              >
+                <Phone size={14} className="shrink-0 text-cyan-300" />
+                <span>{lead.phone}</span>
+              </a>
             </div>
-            <div className="flex items-center gap-2">
-              <Phone size={14} className="shrink-0 text-[#DAB025]" />
-              <span>{lead.phone}</span>
-            </div>
+
             {lead.message && (
-              <div className="flex items-start gap-2 border-t border-white/10 pt-3">
-                <MessageSquare size={14} className="mt-0.5 shrink-0 text-[#DAB025]" />
-                <p className="max-h-48 overflow-y-auto text-slate-400">{lead.message}</p>
+              <div className="border-t border-white/10 pt-3">
+                <p className="mb-1 text-[0.65rem] font-medium tracking-wider text-slate-500 uppercase">
+                  Message
+                </p>
+                <div className="flex items-start gap-2">
+                  <MessageSquare size={14} className="mt-0.5 shrink-0 text-cyan-300" />
+                  <p className="max-h-40 overflow-y-auto text-slate-400">{lead.message}</p>
+                </div>
               </div>
             )}
           </div>

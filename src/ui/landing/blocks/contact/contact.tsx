@@ -1,14 +1,19 @@
+"use client";
+
 import { Facebook, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { CONTACT_LINKS } from "@/utils/print/shared/constants";
 
 import { CONTACT } from "./constants";
+import { useContact } from "./useContact";
 
 const inputClass =
   "w-full rounded-2xl border border-white/10 bg-white/8 px-4 py-3 text-[0.9375rem] text-white placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20";
 
 export const Contact = () => {
+  const { form, status, feedback, isSubmitting, handleChange, handleSubmit } = useContact();
+
   return (
     <section
       id="contact"
@@ -72,7 +77,7 @@ export const Contact = () => {
               will get back to you.
             </p>
 
-            <form action={CONTACT_LINKS.whatsapp} method="get" className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -86,6 +91,8 @@ export const Contact = () => {
                     name="name"
                     type="text"
                     required
+                    value={form.name}
+                    onChange={handleChange}
                     placeholder="Enter your name"
                     className={inputClass}
                   />
@@ -103,6 +110,8 @@ export const Contact = () => {
                     name="phone"
                     type="tel"
                     required
+                    value={form.phone}
+                    onChange={handleChange}
                     placeholder="03XX-XXXXXXX"
                     className={inputClass}
                   />
@@ -121,16 +130,29 @@ export const Contact = () => {
                   name="message"
                   rows={5}
                   required
+                  value={form.message}
+                  onChange={handleChange}
                   placeholder="I am looking for cotton fabric for a summer suit..."
                   className={`${inputClass} resize-none`}
                 />
               </div>
 
+              {feedback && (
+                <p
+                  className={`text-sm font-medium ${
+                    status === "success" ? "text-emerald-300" : "text-rose-300"
+                  }`}
+                >
+                  {feedback}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="flex w-full items-center justify-center rounded-2xl bg-linear-to-r from-cyan-500 via-blue-500 to-fuchsia-500 px-8 py-3.5 text-[0.9375rem] font-semibold text-white shadow-lg shadow-cyan-950/30 transition hover:opacity-95 active:scale-[0.98]"
+                disabled={isSubmitting}
+                className="flex w-full items-center justify-center rounded-2xl bg-linear-to-r from-cyan-500 via-blue-500 to-fuchsia-500 px-8 py-3.5 text-[0.9375rem] font-semibold text-white shadow-lg shadow-cyan-950/30 transition hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Inquiry
+                {isSubmitting ? "Sending..." : "Send Inquiry"}
               </button>
             </form>
           </div>

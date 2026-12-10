@@ -1,5 +1,5 @@
 import { serverAction } from "@/api/server-action";
-import { LeadResponse, LeadsType } from "@/types";
+import { CreateLeadPayload, LeadResponse } from "@/types";
 
 import { LEADS_ENDPOINT } from "../endpoints";
 
@@ -15,7 +15,7 @@ const getAllLeads = async (): Promise<LeadResponse> => {
   }
 };
 
-const createLead = async (data: LeadsType): Promise<LeadResponse | null> => {
+const createLead = async (data: CreateLeadPayload): Promise<LeadResponse | null> => {
   const response = await serverAction({
     url: `${LEADS_ENDPOINT}`,
     method: "POST",
