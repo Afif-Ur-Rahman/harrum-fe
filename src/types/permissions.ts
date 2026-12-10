@@ -1,5 +1,13 @@
 export type PermissionPage =
-  "dashboard" | "employees" | "customers" | "vendors" | "stocks" | "orders" | "expenses";
+  | "dashboard"
+  | "employees"
+  | "customers"
+  | "vendors"
+  | "stocks"
+  | "orders"
+  | "expenses"
+  | "products"
+  | "leads";
 
 export interface PagePermission {
   key: PermissionPage;

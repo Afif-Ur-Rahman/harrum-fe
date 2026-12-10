@@ -8,4 +8,6 @@ export const PAGES: { key: PermissionPage; label: string }[] = [
   { key: "stocks", label: "Stocks" },
   { key: "expenses", label: "Expenses" },
   { key: "employees", label: "Employees" },
+  { key: "products", label: "Products" },
+  { key: "leads", label: "Leads" },
 ];

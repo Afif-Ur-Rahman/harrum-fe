@@ -8,6 +8,8 @@ export const PAGE_ROUTES: Record<PermissionPage, string> = {
   customers: "/customers",
   vendors: "/vendors",
   stocks: "/stocks",
+  products: "/products",
+  leads: "/leads",
   expenses: "/expenses",
   employees: "/employees",
 };
