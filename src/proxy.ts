@@ -18,8 +18,8 @@ const isPublicPath = (pathname: string) =>
   pathname === "/" ||
   pathname === "/robots.txt" ||
   pathname === "/sitemap.xml" ||
-  pathname === "/products" ||
-  pathname.startsWith("/products/") ||
+  pathname === "/product" ||
+  pathname.startsWith("/product/") ||
   pathname === "/collections" ||
   pathname.startsWith("/collections/");
 

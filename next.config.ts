@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "3008",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "harrum-be.onrender.com",
+        pathname: "/uploads/**",
+      },
     ],
   },
   async headers() {

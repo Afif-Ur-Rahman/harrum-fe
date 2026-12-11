@@ -15,3 +15,4 @@ export * from "./expenses";
 export * from "./permissions";
 export * from "./posts";
 export * from "./leads";
+export * from "./products";

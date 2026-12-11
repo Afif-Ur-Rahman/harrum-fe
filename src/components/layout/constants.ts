@@ -32,7 +32,7 @@ export const NAV_TABS: {
   { href: "/customers", label: "Customers", icon: Contact, permission: "customers" },
   { href: "/vendors", label: "Vendors", icon: Store, permission: "vendors" },
   { href: "/stocks", label: "Stocks", icon: Boxes, permission: "stocks" },
-  // { href: "/products", label: "Products", icon: Package, permission: "products" },
+  { href: "/products", label: "Products", icon: Package, permission: "products" },
   { href: "/leads", label: "Leads", icon: UserPlus, permission: "leads" },
   { href: "/expenses", label: "Expenses", icon: Wallet2, permission: "expenses" },
   { href: "/employees", label: "Employees", icon: Users, permission: "employees" },

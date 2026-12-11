@@ -1,6 +1,7 @@
 import { Vendor } from "./vendors";
 
 export interface StockVariant {
+  _id?: string;
   color: string;
   quantity: number;
 }

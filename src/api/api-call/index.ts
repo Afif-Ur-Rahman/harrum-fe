@@ -10,3 +10,4 @@ export * from "./dashboard";
 export * from "./permissions";
 export * from "./collections";
 export * from "./leads-api";
+export * from "./products";
