@@ -2,18 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { getAllProducts } from "@/api/api-call";
-import type { Product } from "@/types";
+import { getAllProducts, toggleProductAvailability, updateProduct } from "@/api/api-call";
+import type { Product, UpdateProductPayload } from "@/types";
 import { showToast } from "@/utils/toast";
 
 import { PRODUCTS_FETCH_LIMIT } from "./constants";
+import { EditProductFormType } from "./form";
 
-const useProducts = () => {
+export const useProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [collection, setCollection] = useState("");
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  const replaceProduct = (updated: Product) =>
+    setProducts(prev => prev.map(item => (item._id === updated._id ? updated : item)));
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -50,7 +57,71 @@ const useProducts = () => {
     });
   }, [products, search, collection]);
 
-  return { products, filtered, total, loading, search, setSearch, collection, setCollection };
-};
+  const onToggleAvailability = async (product: Product) => {
+    setTogglingId(product._id);
 
-export { useProducts };
+    const response = await toggleProductAvailability(product._id);
+
+    setTogglingId(null);
+
+    if (response?.error || !response?.data) {
+      showToast("error", "Error", response?.error || "Failed to update availability");
+      return;
+    }
+
+    replaceProduct(response.data.data);
+    showToast("success", "Success", response.data.message);
+  };
+
+  const onUpdateProduct = async (data: EditProductFormType) => {
+    if (!editingProduct) return false;
+
+    setSaving(true);
+
+    const payload: UpdateProductPayload = {
+      title: data.title.trim(),
+      description: data.description.trim(),
+      collections: data.collections,
+      category: data.category,
+      priceType: data.priceType,
+      extraCutting: editingProduct.colors.length > 0 && data.extraCutting,
+      careInstructions: (data.careInstructions ?? "")
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean),
+      ...(data.priceType === "custom" ? { price: Number(data.price) } : {}),
+    };
+
+    const response = await updateProduct(editingProduct._id, payload);
+
+    setSaving(false);
+
+    if (response?.error || !response?.data) {
+      showToast("error", "Error", response?.error || "Failed to update product");
+      return false;
+    }
+
+    replaceProduct(response.data.data);
+    setEditingProduct(null);
+    showToast("success", "Success", response.data.message);
+
+    return true;
+  };
+
+  return {
+    products,
+    filtered,
+    total,
+    loading,
+    search,
+    setSearch,
+    collection,
+    setCollection,
+    editingProduct,
+    setEditingProduct,
+    saving,
+    togglingId,
+    onToggleAvailability,
+    onUpdateProduct,
+  };
+};

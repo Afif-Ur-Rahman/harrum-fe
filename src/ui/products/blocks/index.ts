@@ -3,3 +3,4 @@ export * from "./color-media-picker";
 export * from "./checkbox-field";
 export * from "./product-card";
 export * from "./products-search";
+export * from "./edit-product-form";

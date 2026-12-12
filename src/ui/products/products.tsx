@@ -2,12 +2,12 @@
 
 import { Package, Plus, Search } from "lucide-react";
 
-import { EmptyState } from "@/components";
+import { EmptyState, ReuseableDialog } from "@/components";
 import { PageLayout } from "@/components/layout";
 import { NavigationLink } from "@/components/navigation-link";
 import { Loader } from "@/components/ui/loader";
 
-import { ProductCard, ProductsSearch } from "./blocks";
+import { EditProductForm, ProductCard, ProductsSearch } from "./blocks";
 import { COLLECTION_OPTIONS } from "./constants";
 import { useProducts } from "./useProducts";
 
@@ -19,8 +19,22 @@ const pillClass = (isActive: boolean) =>
   }`;
 
 export const Products = () => {
-  const { products, filtered, total, loading, search, setSearch, collection, setCollection } =
-    useProducts();
+  const {
+    products,
+    filtered,
+    total,
+    loading,
+    search,
+    setSearch,
+    collection,
+    setCollection,
+    editingProduct,
+    setEditingProduct,
+    saving,
+    togglingId,
+    onToggleAvailability,
+    onUpdateProduct,
+  } = useProducts();
 
   const hasActiveQuery = Boolean(search.trim()) || collection !== "";
 
@@ -92,10 +106,33 @@ export const Products = () => {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {filtered.map(product => (
-            <ProductCard key={product._id} product={product} />
+            <ProductCard
+              key={product._id}
+              product={product}
+              toggling={togglingId === product._id}
+              onEdit={setEditingProduct}
+              onToggleAvailability={onToggleAvailability}
+            />
           ))}
         </div>
       )}
+      <ReuseableDialog
+        title="Edit Product"
+        open={!!editingProduct}
+        setOpen={open => {
+          if (!open) setEditingProduct(null);
+        }}
+        content={
+          editingProduct ? (
+            <EditProductForm
+              key={editingProduct._id}
+              product={editingProduct}
+              saving={saving}
+              onSubmit={onUpdateProduct}
+            />
+          ) : null
+        }
+      />
     </PageLayout>
   );
 };

@@ -51,6 +51,17 @@ export interface ProductListData {
   totalPages: number;
 }
 
+export interface UpdateProductPayload {
+  title: string;
+  description: string;
+  collections: string;
+  category: string;
+  priceType: ProductPriceType;
+  price?: number;
+  extraCutting: boolean;
+  careInstructions: string[];
+}
+
 export interface ProductListResponse {
   message: string;
   data: ProductListData;
