@@ -5,13 +5,14 @@ import { getPublicProductBySlug, getPublicProducts } from "@/api/public/products
 import { JsonLd } from "@/components";
 import { NavigationLink } from "@/components/navigation-link";
 import { COLLECTION_LABELS } from "@/ui/landing";
-import { PostDetails, PostGallery } from "@/ui/posts";
-import { getGalleryOptions } from "@/ui/posts/format";
+import { getGalleryOptions } from "@/ui/products/blocks/format";
+import { ProductDetails } from "@/ui/products/blocks/product-details";
+import { ProductGallery } from "@/ui/products/blocks/product-gallery";
 import { absoluteUrl } from "@/utils";
 
 import type { Metadata } from "next";
 
-interface PostDetailsPageProps {
+interface ProductDetailsPageProps {
   params: Promise<{ slug: string }>;
 }
 
@@ -27,7 +28,7 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: PostDetailsPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProductDetailsPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getPublicProductBySlug(slug);
 
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: PostDetailsPageProps): Promis
   };
 }
 
-const PostDetailsPage = async ({ params }: PostDetailsPageProps) => {
+const ProductDetailsPage = async ({ params }: ProductDetailsPageProps) => {
   const { slug } = await params;
   const product = await getPublicProductBySlug(slug);
 
@@ -103,17 +104,17 @@ const PostDetailsPage = async ({ params }: PostDetailsPageProps) => {
       </NavigationLink>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <PostGallery
+        <ProductGallery
           key={product._id}
           title={product.title}
           options={options}
           showSwatch={hasColors}
           optionLabel="Colors"
         />
-        <PostDetails product={product} />
+        <ProductDetails product={product} />
       </div>
     </main>
   );
 };
 
-export default PostDetailsPage;
+export default ProductDetailsPage;

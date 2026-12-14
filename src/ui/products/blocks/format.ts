@@ -15,8 +15,8 @@ export const getProductCover = (product: Product) => product.media ?? product.co
 
 export const getGalleryOptions = (product: Product) =>
   product.colors.length > 0
-    ? product.colors.map((item, index) => ({
-        key: item.colorId ?? String(index),
+    ? product.colors.map(item => ({
+        key: item._id,
         label: item.color,
         image: item.media,
       }))

@@ -4,9 +4,8 @@ import Link from "next/link";
 import { Badge } from "@/components/badge";
 import type { Product } from "@/types";
 
-import { formatProductPrice, getProductCover, getUnitLabel } from "./format";
-
 import { COLLECTION_LABELS, getCategoryLabel } from "../landing";
+import { formatProductPrice, getProductCover, getUnitLabel } from "../products";
 
 interface CollectionPostCardProps {
   product: Product;

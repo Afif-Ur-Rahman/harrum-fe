@@ -74,12 +74,15 @@ export const ProductCard = ({
 
         {product.colors.length > 1 && (
           <div className="flex items-center gap-1.5">
-            {product.colors.slice(0, 4).map((color, index) => (
+            {product.colors.slice(0, 4).map(color => (
               <div
-                key={color.color ?? index}
-                className="relative h-7 w-7 overflow-hidden rounded-md border border-white/10"
+                key={color._id ?? color.color}
+                title={color.color}
+                className={`relative h-7 w-7 overflow-hidden rounded-md border border-white/10 ${
+                  color.quantity === 0 ? "opacity-40" : ""
+                }`}
               >
-                <Image src={color.media} alt="" fill className="object-cover" />
+                <Image src={color.media} alt={color.color} fill className="object-cover" />
               </div>
             ))}
 

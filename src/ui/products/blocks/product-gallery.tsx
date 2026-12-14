@@ -11,19 +11,19 @@ interface GalleryOption {
   image: string;
 }
 
-interface PostGalleryProps {
+interface ProductGalleryProps {
   title: string;
   options: GalleryOption[];
   showSwatch?: boolean;
   optionLabel?: string;
 }
 
-export const PostGallery = ({
+export const ProductGallery = ({
   title,
   options,
   showSwatch = false,
   optionLabel = "Colors",
-}: PostGalleryProps) => {
+}: ProductGalleryProps) => {
   const [index, setIndex] = useState(0);
   const current = options[index];
 

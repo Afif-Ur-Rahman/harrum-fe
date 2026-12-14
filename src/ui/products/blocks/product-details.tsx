@@ -2,18 +2,17 @@ import { MessageCircle } from "lucide-react";
 
 import { Badge } from "@/components/badge";
 import type { Product } from "@/types";
+import { COLLECTION_LABELS, getCategoryLabel } from "@/ui/landing";
 import { absoluteUrl } from "@/utils";
 import { CONTACT_LINKS } from "@/utils/print/shared/constants";
 
 import { formatProductPrice, getUnitLabel } from "./format";
 
-import { COLLECTION_LABELS, getCategoryLabel } from "../landing";
-
-interface PostDetailsProps {
+interface ProductDetailsProps {
   product: Product;
 }
 
-export const PostDetails = ({ product }: PostDetailsProps) => {
+export const ProductDetails = ({ product }: ProductDetailsProps) => {
   const hasColors = product.colors.length > 0;
   const unit = getUnitLabel(product.size);
 
@@ -56,9 +55,24 @@ export const PostDetails = ({ product }: PostDetailsProps) => {
 
         <div className="grid gap-2 text-sm text-slate-400">
           {hasColors && (
-            <p>
-              <span className="text-slate-300">Colors:</span> {product.colors.length}
-            </p>
+            <div>
+              <span className="text-slate-300">Available colors:</span>
+              <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                {product.colors.map(color => (
+                  <li
+                    key={color._id ?? color.color}
+                    className={`rounded-full border px-2.5 py-0.5 text-xs ${
+                      color.quantity === 0
+                        ? "border-red-300/20 bg-red-400/10 text-red-300"
+                        : "border-white/10 bg-white/8 text-slate-300"
+                    }`}
+                  >
+                    {color.color} ·{" "}
+                    {color.quantity === 0 ? "Out of stock" : `${color.quantity} pcs`}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {hasColors && (
