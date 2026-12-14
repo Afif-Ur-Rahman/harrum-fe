@@ -22,9 +22,6 @@ export const ProductCard = ({
 }: ProductCardProps) => {
   const cover = product.media ?? product.colors[0]?.media;
 
-  const stockName =
-    typeof product.stock === "object" ? `${product.stock.name} - ${product.stock.brand}` : null;
-
   const categoryLabel = CATEGORY_LABELS[product.category as CollectionCategory] ?? product.category;
 
   return (
@@ -52,7 +49,6 @@ export const ProductCard = ({
       <div className="space-y-3 p-4">
         <div>
           <h3 className="truncate text-sm font-semibold text-white">{product.title}</h3>
-          {stockName && <p className="mt-0.5 truncate text-xs text-slate-500">{stockName}</p>}
         </div>
 
         <div className="flex flex-wrap gap-1.5">

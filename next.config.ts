@@ -25,10 +25,20 @@ const nextConfig: NextConfig = {
         hostname: "harrum-be.onrender.com",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "harrum-cloth-house.s3.ap-southeast-2.amazonaws.com",
+        pathname: "/**",
+      },
     ],
   },
   async headers() {
-    const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    const immutable = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=31536000, immutable",
+      },
+    ];
 
     return [
       { source: "/videos/:path*", headers: immutable },
