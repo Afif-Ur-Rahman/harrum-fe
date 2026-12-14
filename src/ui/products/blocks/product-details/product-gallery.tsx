@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { useRef } from "react";
 
 import { cn, getColorValue } from "@/utils";
 
@@ -16,8 +17,7 @@ interface ProductGalleryProps {
   options: GalleryOption[];
   activeIndex: number;
   onIndexChange: (index: number) => void;
-  showSwatch?: boolean;
-  optionLabel?: string;
+  outOfStock?: boolean;
 }
 
 export const ProductGallery = ({
@@ -25,22 +25,48 @@ export const ProductGallery = ({
   options,
   activeIndex,
   onIndexChange,
-  showSwatch = false,
-  optionLabel = "Colors",
+  outOfStock = false,
 }: ProductGalleryProps) => {
   const total = options.length;
   const hasMultiple = total > 1;
   const safeIndex = Math.min(activeIndex, Math.max(total - 1, 0));
   const current = options[safeIndex];
 
+  const touchStartX = useRef<number | null>(null);
+
   const goTo = (index: number) => {
     if (total === 0) return;
     onIndexChange((index + total) % total);
   };
 
+  const handleTouchStart = (event: React.TouchEvent) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent) => {
+    if (touchStartX.current === null || !hasMultiple) {
+      touchStartX.current = null;
+      return;
+    }
+
+    const deltaX = event.changedTouches[0].clientX - touchStartX.current;
+
+    if (Math.abs(deltaX) > 40) {
+      goTo(safeIndex + (deltaX < 0 ? 1 : -1));
+    }
+
+    touchStartX.current = null;
+  };
+
+  const activeDotColor = current?.label ? getColorValue(current.label) : "rgb(34 211 238)";
+
   return (
     <div className="space-y-4">
-      <div className="relative aspect-4/5 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+      <div
+        className="relative aspect-4/5 touch-pan-y overflow-hidden rounded-xl border border-slate-800 bg-slate-950"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <div
           className="flex h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${safeIndex * 100}%)` }}
@@ -65,6 +91,12 @@ export const ProductGallery = ({
           </div>
         )}
 
+        {outOfStock && (
+          <span className="absolute top-3 right-3 z-10 rounded-full bg-red-950/90 px-3 py-1 text-[11px] font-semibold tracking-widest text-red-300 uppercase ring-1 ring-red-300/30 backdrop-blur ring-inset">
+            Out of stock
+          </span>
+        )}
+
         {hasMultiple && (
           <>
             <button
@@ -85,61 +117,33 @@ export const ProductGallery = ({
               <ChevronRight className="h-5 w-5" />
             </button>
 
-            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-950/60 px-2.5 py-1.5 backdrop-blur">
-              {options.map((option, dotIndex) => (
-                <button
-                  key={option.key}
-                  type="button"
-                  onClick={() => goTo(dotIndex)}
-                  aria-label={`Go to image ${dotIndex + 1}`}
-                  aria-current={dotIndex === safeIndex}
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300 ease-in-out",
-                    dotIndex === safeIndex
-                      ? "w-5 bg-cyan-400"
-                      : "w-1.5 bg-white/40 hover:bg-white/70",
-                  )}
-                />
-              ))}
+            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-2xl bg-slate-950/60 px-3 py-2 backdrop-blur">
+              {current?.label && (
+                <span className="text-xs font-semibold tracking-wide text-white capitalize">
+                  {current.label}
+                </span>
+              )}
+
+              <div className="flex items-center gap-1.5">
+                {options.map((option, dotIndex) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() => goTo(dotIndex)}
+                    aria-label={`Go to image ${dotIndex + 1}`}
+                    aria-current={dotIndex === safeIndex}
+                    className={cn(
+                      "h-1.5 rounded-full transition-all duration-300 ease-in-out",
+                      dotIndex === safeIndex ? "w-5" : "w-1.5 bg-white/40 hover:bg-white/70",
+                    )}
+                    style={dotIndex === safeIndex ? { backgroundColor: activeDotColor } : undefined}
+                  />
+                ))}
+              </div>
             </div>
           </>
         )}
       </div>
-
-      {hasMultiple && (
-        <div className="space-y-2">
-          <p className="text-sm font-semibold tracking-wide text-slate-300 uppercase">
-            {optionLabel}
-            <span className="ml-2 font-normal text-slate-500 normal-case">{current?.label}</span>
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {options.map((item, itemIndex) => (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => goTo(itemIndex)}
-                aria-pressed={itemIndex === safeIndex}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm capitalize transition",
-                  itemIndex === safeIndex
-                    ? "border-cyan-500 bg-cyan-500/10 text-cyan-300"
-                    : "border-slate-700 text-slate-300 hover:border-cyan-500/50",
-                )}
-              >
-                {showSwatch && item.label && (
-                  <span
-                    aria-hidden="true"
-                    className="h-3 w-3 rounded-full border border-white/30"
-                    style={{ backgroundColor: getColorValue(item.label) }}
-                  />
-                )}
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 };
