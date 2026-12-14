@@ -5,9 +5,7 @@ import { getPublicProductBySlug, getPublicProducts } from "@/api/public/products
 import { JsonLd } from "@/components";
 import { NavigationLink } from "@/components/navigation-link";
 import { COLLECTION_LABELS } from "@/ui/landing";
-import { getGalleryOptions } from "@/ui/products/blocks/format";
-import { ProductDetails } from "@/ui/products/blocks/product-details";
-import { ProductGallery } from "@/ui/products/blocks/product-gallery";
+import { getGalleryOptions, ProductDetails } from "@/ui/products";
 import { absoluteUrl } from "@/utils";
 
 import type { Metadata } from "next";
@@ -64,7 +62,6 @@ const ProductDetailsPage = async ({ params }: ProductDetailsPageProps) => {
   if (!product) notFound();
 
   const options = getGalleryOptions(product);
-  const hasColors = product.colors.length > 0;
   const url = absoluteUrl(`/collections/product/${product.slug}`);
 
   const jsonLd = {
@@ -103,16 +100,7 @@ const ProductDetailsPage = async ({ params }: ProductDetailsPageProps) => {
         Back to {COLLECTION_LABELS[product.collections]}
       </NavigationLink>
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        <ProductGallery
-          key={product._id}
-          title={product.title}
-          options={options}
-          showSwatch={hasColors}
-          optionLabel="Colors"
-        />
-        <ProductDetails product={product} />
-      </div>
+      <ProductDetails product={product} options={options} />
     </main>
   );
 };

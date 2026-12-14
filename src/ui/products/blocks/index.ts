@@ -4,6 +4,5 @@ export * from "./checkbox-field";
 export * from "./product-card";
 export * from "./products-search";
 export * from "./edit-product-form";
-export * from "./product-gallery";
-export * from "./product-details";
 export * from "./format";
+export * from "./product-details";
