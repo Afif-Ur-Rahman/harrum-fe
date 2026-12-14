@@ -1,20 +1,24 @@
-import { COLLECTION_POSTS } from "@/data/collection-posts";
-import { COLLECTIONS, SITE } from "@/ui/landing";
+import { getPublicProducts } from "@/api/public/products";
+import { COLLECTIONS } from "@/ui/landing";
+import { absoluteUrl } from "@/utils";
 
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getPublicProducts().catch(() => []);
+
   return [
-    { url: SITE.url, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE.url}/products`, changeFrequency: "daily", priority: 0.8 },
+    { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     ...COLLECTIONS.entries.map(({ collection }) => ({
-      url: `${SITE.url}/collections/${collection}`,
+      url: absoluteUrl(`/collections/${collection}`),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
-    ...COLLECTION_POSTS.map(post => ({
-      url: `${SITE.url}/collections/product/${post.slug}`,
-      lastModified: post.updatedAt,
+    ...products.map(product => ({
+      url: absoluteUrl(`/collections/product/${product.slug}`),
+      lastModified: product.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),

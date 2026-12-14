@@ -19,3 +19,4 @@ export * from "./tooltip";
 export * from "./due-amount-pill";
 export * from "./harrum-icon-loader";
 export * from "./no-data";
+export * from "./json-ld";

@@ -1,4 +1,3 @@
-import { CATEGORY_LABELS } from "@/data/collection-posts";
 import type { CollectionCategory, CollectionSeason } from "@/types";
 
 export interface CollectionGroup {
@@ -8,6 +7,32 @@ export interface CollectionGroup {
   description: string;
   categories: CollectionCategory[];
 }
+
+export const COLLECTION_LABELS: Record<CollectionSeason, string> = {
+  winter: "Winter",
+  summer: "Summer",
+  "all-seasons": "All Seasons",
+  shawls: "Shawls",
+  perfumes: "Perfumes",
+  "body-sprays": "Body Spray",
+  "prayer-caps": "Prayer Caps",
+};
+
+export const CATEGORY_LABELS: Record<CollectionCategory, string> = {
+  cotton: "Cotton",
+  "wash-and-wear": "Wash & Wear",
+  latha: "Latha",
+  khaddar: "Khaddar",
+  linen: "Linen",
+  silk: "Silk",
+  shawl: "Shawl",
+  perfume: "Perfume",
+  "body-spray": "Body Spray",
+  "prayer-cap": "Prayer Cap",
+};
+
+export const getCategoryLabel = (category: string) =>
+  CATEGORY_LABELS[category as CollectionCategory] ?? category;
 
 const COLLECTION_ENTRIES: CollectionGroup[] = [
   {
@@ -41,16 +66,23 @@ const COLLECTION_ENTRIES: CollectionGroup[] = [
   {
     label: "Perfumes",
     collection: "perfumes",
-    image: "/images/collections/test.jpg",
+    image: "/images/collections/perfumes.jpeg",
     description: "Signature fragrances with a lasting presence for every occasion.",
     categories: ["perfume"],
   },
   {
     label: "Body Spray",
     collection: "body-sprays",
-    image: "/images/collections/test.jpg",
+    image: "/images/collections/body-sprays.jpeg",
     description: "Fresh, light body sprays for everyday confidence.",
     categories: ["body-spray"],
+  },
+  {
+    label: "Prayer Caps",
+    collection: "prayer-caps",
+    image: "/images/collections/prayer-caps.jpeg",
+    description: "Elegant prayer caps for a modest and stylish look.",
+    categories: ["prayer-cap"],
   },
 ];
 

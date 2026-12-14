@@ -11,6 +11,7 @@ export interface ProductStockRef {
 }
 
 export interface ProductColor {
+  colorId?: string;
   color?: string;
   media: string;
 }

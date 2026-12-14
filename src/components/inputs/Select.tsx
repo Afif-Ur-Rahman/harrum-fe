@@ -1,3 +1,5 @@
+"use client";
+
 import { Select, Text } from "@radix-ui/themes";
 import { ReactNode } from "react";
 import { useFormContext } from "react-hook-form";

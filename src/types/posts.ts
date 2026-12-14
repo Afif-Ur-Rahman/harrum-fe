@@ -1,5 +1,5 @@
 export type CollectionSeason =
-  "winter" | "summer" | "all-seasons" | "shawls" | "perfumes" | "body-sprays";
+  "winter" | "summer" | "all-seasons" | "shawls" | "perfumes" | "body-sprays" | "prayer-caps";
 
 export type CollectionCategory =
   | "cotton"
@@ -10,6 +10,7 @@ export type CollectionCategory =
   | "silk"
   | "shawl"
   | "perfume"
+  | "prayer-cap"
   | "body-spray";
 
 export interface PostVariant {

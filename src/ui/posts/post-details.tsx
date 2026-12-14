@@ -1,44 +1,42 @@
 import { MessageCircle } from "lucide-react";
 
 import { Badge } from "@/components/badge";
-import { CATEGORY_LABELS, COLLECTION_LABELS } from "@/data/collection-posts";
-import { CollectionPost } from "@/types";
+import type { Product } from "@/types";
+import { absoluteUrl } from "@/utils";
 import { CONTACT_LINKS } from "@/utils/print/shared/constants";
 
+import { formatProductPrice, getUnitLabel } from "./format";
+
+import { COLLECTION_LABELS, getCategoryLabel } from "../landing";
+
 interface PostDetailsProps {
-  post: CollectionPost;
+  product: Product;
 }
 
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currency: "PKR",
-    maximumFractionDigits: 0,
-  }).format(price);
-
-const NO_COLOR_CATEGORIES = ["perfume", "body-spray"];
-
-export const PostDetails = async ({ post }: PostDetailsProps) => {
-  const isFabric = !NO_COLOR_CATEGORIES.includes(post.category);
+export const PostDetails = ({ product }: PostDetailsProps) => {
+  const hasColors = product.colors.length > 0;
+  const unit = getUnitLabel(product.size);
 
   const inquiryHref = `${CONTACT_LINKS.whatsapp}?text=${encodeURIComponent(
-    `Hi, I'm interested in "${post.title}" (Stock ID: ${post.stockId}). Is it available?`,
+    `Hi, I'm interested in "${product.title}" (${absoluteUrl(`/collections/product/${product.slug}`)}). Is it available?`,
   )}`;
 
   return (
     <div className="space-y-6">
       <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <Badge label={COLLECTION_LABELS[post.collection]} type="info" />
-
-          <Badge label={CATEGORY_LABELS[post.category]} type="basic" />
+          <Badge label={COLLECTION_LABELS[product.collections]} type="info" />
+          <Badge label={getCategoryLabel(product.category)} type="basic" />
         </div>
 
-        <h1 className="text-3xl font-bold text-white">{post.title}</h1>
+        <h1 className="text-3xl font-bold text-white">{product.title}</h1>
 
-        <p className="text-2xl font-semibold text-cyan-300">{formatPrice(post.price)}</p>
+        <p className="text-2xl font-semibold text-cyan-300">
+          {formatProductPrice(product.price)}
+          {unit && <span className="ml-1.5 text-sm font-normal text-slate-400">/ {unit}</span>}
+        </p>
 
-        <p className="text-slate-400">{post.description}</p>
+        <p className="text-slate-400">{product.description}</p>
       </div>
 
       <a
@@ -57,38 +55,43 @@ export const PostDetails = async ({ post }: PostDetailsProps) => {
         </h2>
 
         <div className="grid gap-2 text-sm text-slate-400">
-          <p>
-            <span className="text-slate-300">Stock ID:</span> {post.stockId}
-          </p>
+          {hasColors && (
+            <p>
+              <span className="text-slate-300">Colors:</span> {product.colors.length}
+            </p>
+          )}
 
-          <p>
-            <span className="text-slate-300">{isFabric ? "Colors" : "Sizes"}:</span>{" "}
-            {post.variants.length}
-          </p>
-
-          {isFabric && (
+          {hasColors && (
             <p>
               <span className="text-slate-300">Extra cutting:</span>{" "}
-              {post.extraCutting ? "Available" : "Not available"}
+              {product.extraCutting ? "Available" : "Not available"}
+            </p>
+          )}
+
+          {unit && (
+            <p>
+              <span className="text-slate-300">Sold per:</span> {unit}
             </p>
           )}
         </div>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-5">
-        <h2 className="text-sm font-semibold tracking-wide text-slate-300 uppercase">
-          Care instructions
-        </h2>
+      {product.careInstructions.length > 0 && (
+        <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-5">
+          <h2 className="text-sm font-semibold tracking-wide text-slate-300 uppercase">
+            Care instructions
+          </h2>
 
-        <ul className="space-y-2 text-sm text-slate-400">
-          {post.careInstructions.map(instruction => (
-            <li key={instruction} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-              {instruction}
-            </li>
-          ))}
-        </ul>
-      </div>
+          <ul className="space-y-2 text-sm text-slate-400">
+            {product.careInstructions.map(instruction => (
+              <li key={instruction} className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                {instruction}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

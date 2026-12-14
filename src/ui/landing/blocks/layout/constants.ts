@@ -40,7 +40,7 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-export const SHOP_LINK = { label: "Shop Now", href: "/products" } as const;
+export const SHOP_LINK = { label: "Shop Now", href: "#collections" } as const;
 
 export const FOOTER = {
   description:

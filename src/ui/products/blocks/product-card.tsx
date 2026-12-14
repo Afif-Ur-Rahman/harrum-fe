@@ -3,8 +3,8 @@
 import { Eye, EyeOff, Loader2, Pencil, Scissors } from "lucide-react";
 import Image from "next/image";
 
-import { CATEGORY_LABELS, COLLECTION_LABELS } from "@/data/collection-posts";
 import type { CollectionCategory, Product } from "@/types";
+import { CATEGORY_LABELS, COLLECTION_LABELS } from "@/ui/landing";
 import { formatPrice } from "@/utils";
 
 interface ProductCardProps {

@@ -1,5 +1,6 @@
-import { CATEGORY_LABELS, COLLECTION_LABELS } from "@/data/collection-posts";
 import type { CollectionCategory, CollectionSeason, ProductPriceType } from "@/types";
+
+import { CATEGORY_LABELS, COLLECTION_LABELS } from "../landing";
 
 export const COLLECTION_SEASONS = [
   "winter",
