@@ -148,7 +148,7 @@ export const LandingFooter = () => {
             </Link>
 
             <Link
-              href="/"
+              href={SHOP_LINK.href}
               className="rounded-2xl border border-white/15 bg-white/8 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/15"
             >
               {SHOP_LINK.label}
