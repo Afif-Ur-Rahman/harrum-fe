@@ -20,13 +20,14 @@ export const COLLECTION_LABELS: Record<CollectionSeason, string> = {
 
 export const CATEGORY_LABELS: Record<CollectionCategory, string> = {
   cotton: "Cotton",
-  "wash-and-wear": "Wash & Wear",
+  wash_and_wear: "Wash & Wear",
   latha: "Latha",
   khaddar: "Khaddar",
   linen: "Linen",
   silk: "Silk",
   shawl: "Shawl",
   perfume: "Perfume",
+  boski: "Boski",
   "body-spray": "Body Spray",
   "prayer-cap": "Prayer Cap",
 };
@@ -40,21 +41,21 @@ const COLLECTION_ENTRIES: CollectionGroup[] = [
     collection: "winter",
     image: "/images/collections/test.jpg",
     description: "Warm-weather-proof cloth with a fuller hand for the colder months.",
-    categories: ["khaddar", "wash-and-wear", "latha", "cotton"],
+    categories: ["khaddar", "wash_and_wear", "latha", "cotton"],
   },
   {
     label: "Summer",
     collection: "summer",
     image: "/images/collections/test.jpg",
     description: "Light, airy cloth that keeps you cool through the heat.",
-    categories: ["cotton", "wash-and-wear", "linen", "latha"],
+    categories: ["cotton", "wash_and_wear", "linen", "latha"],
   },
   {
     label: "All Seasons",
     collection: "all-seasons",
     image: "/images/collections/test.jpg",
     description: "Fabrics that look and feel right whatever the weather.",
-    categories: ["cotton", "wash-and-wear", "latha", "silk"],
+    categories: ["cotton", "wash_and_wear", "latha", "silk"],
   },
   {
     label: "Shawls",

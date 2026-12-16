@@ -3,11 +3,12 @@ export type CollectionSeason =
 
 export type CollectionCategory =
   | "cotton"
-  | "wash-and-wear"
+  | "wash_and_wear"
   | "latha"
   | "khaddar"
   | "linen"
   | "silk"
+  | "boski"
   | "shawl"
   | "perfume"
   | "prayer-cap"

@@ -45,10 +45,8 @@ export const ProductForm = ({ stocks, submitting, onSubmitProduct }: ProductForm
     form.setValue("hasColors", !NO_COLOR_VARIANT_TYPES.includes(stock.type));
     form.setValue("colors", []);
     form.setValue("image", null);
-
-    if (!form.getValues("title")) {
-      form.setValue("title", `${stock.name} - ${stock.brand}`);
-    }
+    form.setValue("title", `${stock.name} - ${stock.brand}`);
+    form.setValue("category", `${stock.type}`);
   };
 
   const handleSubmit = form.handleSubmit(async data => {
@@ -104,6 +102,16 @@ export const ProductForm = ({ stocks, submitting, onSubmitProduct }: ProductForm
               placeholder="Select category"
               icon={FolderTree}
               options={CATEGORY_OPTIONS}
+              required
+              compact
+              borderRounded="rounded-lg"
+            />
+
+            <FormInput
+              field="size"
+              type="text"
+              placeholder="Size"
+              icon={Type}
               required
               compact
               borderRounded="rounded-lg"
