@@ -1,8 +1,9 @@
 "use client";
 
-import { Eye, EyeOff, Loader2, Pencil, Scissors } from "lucide-react";
+import { Eye, EyeOff, Loader2, Pencil, Scissors, Trash2 } from "lucide-react";
 import Image from "next/image";
 
+import { ConfirmationDialog } from "@/components";
 import type { CollectionCategory, Product } from "@/types";
 import { CATEGORY_LABELS, COLLECTION_LABELS } from "@/ui/landing";
 import { formatPrice } from "@/utils";
@@ -12,6 +13,7 @@ interface ProductCardProps {
   toggling: boolean;
   onEdit: (product: Product) => void;
   onToggleAvailability: (product: Product) => void;
+  onDelete: (product: Product) => Promise<{ state: boolean; message?: string; error?: string }>;
 }
 
 export const ProductCard = ({
@@ -19,6 +21,7 @@ export const ProductCard = ({
   toggling,
   onEdit,
   onToggleAvailability,
+  onDelete,
 }: ProductCardProps) => {
   const cover = product.media ?? product.colors[0]?.media;
 
@@ -96,7 +99,8 @@ export const ProductCard = ({
             <span className="text-xs font-normal text-slate-400">PKR</span>
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+
+        <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
           <button
             type="button"
             onClick={() => onEdit(product)}
@@ -125,6 +129,22 @@ export const ProductCard = ({
             )}
             {product.isAvailable ? "Hide" : "Make available"}
           </button>
+
+          <ConfirmationDialog
+            title="Delete Product"
+            description={`Are you sure you want to delete "${product.title}"? Its images will be removed permanently.`}
+            saveButtonTitle="Delete"
+            confirmAction={() => onDelete(product)}
+            trigger={
+              <button
+                type="button"
+                aria-label={`Delete ${product.title}`}
+                className="inline-flex h-full items-center justify-center rounded-xl border border-red-300/20 bg-red-400/10 px-3 text-red-300 transition hover:bg-red-400/15 hover:text-red-200 active:scale-[0.98]"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            }
+          />
         </div>
       </div>
     </article>

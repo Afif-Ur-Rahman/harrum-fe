@@ -63,3 +63,20 @@ export const toggleProductAvailability = async (id: string) => {
     return null;
   }
 };
+
+export const deleteProduct = async (id: string) => {
+  try {
+    const response = await serverAction({
+      url: `/products/${id}`,
+      method: "DELETE",
+    });
+    return response as {
+      state: boolean;
+      data?: { message: string };
+      error?: string;
+    };
+  } catch (error) {
+    console.error("Failed to delete product:", (error as Error).message);
+    return null;
+  }
+};

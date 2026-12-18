@@ -2,7 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { getAllProducts, toggleProductAvailability, updateProduct } from "@/api/api-call";
+import {
+  deleteProduct,
+  getAllProducts,
+  toggleProductAvailability,
+  updateProduct,
+} from "@/api/api-call";
 import type { Product } from "@/types";
 import { showToast } from "@/utils/toast";
 
@@ -132,6 +137,21 @@ export const useProducts = () => {
     return true;
   };
 
+  const onDeleteProduct = async (
+    product: Product,
+  ): Promise<{ state: boolean; message?: string; error?: string }> => {
+    const response = await deleteProduct(product._id);
+
+    if (response?.error || !response?.data) {
+      return { state: false, error: response?.error || "Failed to delete product" };
+    }
+
+    setProducts(prev => prev.filter(item => item._id !== product._id));
+    setTotal(prev => Math.max(prev - 1, 0));
+
+    return { state: true, message: response.data.message };
+  };
+
   return {
     products,
     filtered,
@@ -147,5 +167,6 @@ export const useProducts = () => {
     togglingId,
     onToggleAvailability,
     onUpdateProduct,
+    onDeleteProduct,
   };
 };

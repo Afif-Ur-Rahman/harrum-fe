@@ -34,6 +34,7 @@ export const Products = () => {
     togglingId,
     onToggleAvailability,
     onUpdateProduct,
+    onDeleteProduct,
   } = useProducts();
 
   const hasActiveQuery = Boolean(search.trim()) || collection !== "";
@@ -112,6 +113,7 @@ export const Products = () => {
               toggling={togglingId === product._id}
               onEdit={setEditingProduct}
               onToggleAvailability={onToggleAvailability}
+              onDelete={onDeleteProduct}
             />
           ))}
         </div>
