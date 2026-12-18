@@ -8,11 +8,11 @@ import { useFormContext } from "react-hook-form";
 import { FormFieldError } from "@/components/form";
 
 interface ImagePickerProps {
-  /** "image" or `colors.${index}.image` */
   field: string;
+  currentImage?: string;
 }
 
-export const ImagePicker = ({ field }: ImagePickerProps) => {
+export const ImagePicker = ({ field, currentImage }: ImagePickerProps) => {
   const {
     watch,
     setValue,
@@ -23,6 +23,8 @@ export const ImagePicker = ({ field }: ImagePickerProps) => {
   const file = watch(field) as File | null;
 
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+
+  const shown = preview ?? currentImage ?? null;
 
   useEffect(() => {
     return () => {
@@ -47,15 +49,15 @@ export const ImagePicker = ({ field }: ImagePickerProps) => {
           className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-white/20 bg-white/5 text-slate-400 transition hover:border-cyan-300/50 hover:text-cyan-300"
           aria-label="Choose image"
         >
-          {preview ? (
-            <Image src={preview} alt="Preview" fill className="object-cover" />
+          {shown ? (
+            <Image src={shown} alt="Preview" fill className="object-cover" />
           ) : (
             <ImagePlus className="h-5 w-5" />
           )}
         </button>
 
         <span className="text-xs text-slate-400">
-          {file ? file.name : "Click to choose an image"}
+          {file ? file.name : currentImage ? "Click to replace image" : "Click to choose an image"}
         </span>
 
         {file && (

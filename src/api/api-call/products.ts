@@ -1,9 +1,4 @@
-import type {
-  GetProductsParams,
-  ResponseForMultipleProducts,
-  ResponseForProduct,
-  UpdateProductPayload,
-} from "@/types";
+import type { GetProductsParams, ResponseForMultipleProducts, ResponseForProduct } from "@/types";
 
 import { serverAction } from "../server-action";
 
@@ -42,7 +37,7 @@ export const createProduct = async (data: FormData) => {
   }
 };
 
-export const updateProduct = async (id: string, data: UpdateProductPayload) => {
+export const updateProduct = async (id: string, data: FormData) => {
   try {
     const response = await serverAction({
       url: `/products/${id}`,

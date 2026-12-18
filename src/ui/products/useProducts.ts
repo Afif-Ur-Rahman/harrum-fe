@@ -3,11 +3,46 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { getAllProducts, toggleProductAvailability, updateProduct } from "@/api/api-call";
-import type { Product, UpdateProductPayload } from "@/types";
+import type { Product } from "@/types";
 import { showToast } from "@/utils/toast";
 
 import { PRODUCTS_FETCH_LIMIT } from "./constants";
 import { EditProductFormType } from "./form";
+
+const buildUpdateFormData = (data: EditProductFormType, product: Product) => {
+  const formData = new FormData();
+
+  formData.append("title", data.title.trim());
+  formData.append("description", data.description.trim());
+  formData.append("collections", data.collections);
+  formData.append("category", data.category);
+  formData.append("priceType", data.priceType);
+  formData.append("extraCutting", String(product.colors.length > 0 && data.extraCutting));
+
+  if (data.priceType === "custom") formData.append("price", String(Number(data.price)));
+
+  const lines = (data.careInstructions ?? "")
+    .split("\n")
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  // an empty value lets the backend clear the list
+  if (lines.length === 0) formData.append("careInstructions", "");
+  lines.forEach((line, index) => formData.append(`careInstructions[${index}]`, line));
+
+  // Only changed colors are sent. Files are appended in the same order as the colorIds.
+  let changed = 0;
+  data.colors.forEach(color => {
+    if (!color.image) return;
+    formData.append(`colors[${changed}][colorId]`, color.colorId);
+    formData.append("media", color.image);
+    changed += 1;
+  });
+
+  if (data.image) formData.append("media", data.image);
+
+  return formData;
+};
 
 export const useProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -78,21 +113,10 @@ export const useProducts = () => {
 
     setSaving(true);
 
-    const payload: UpdateProductPayload = {
-      title: data.title.trim(),
-      description: data.description.trim(),
-      collections: data.collections,
-      category: data.category,
-      priceType: data.priceType,
-      extraCutting: editingProduct.colors.length > 0 && data.extraCutting,
-      careInstructions: (data.careInstructions ?? "")
-        .split("\n")
-        .map(line => line.trim())
-        .filter(Boolean),
-      ...(data.priceType === "custom" ? { price: Number(data.price) } : {}),
-    };
-
-    const response = await updateProduct(editingProduct._id, payload);
+    const response = await updateProduct(
+      editingProduct._id,
+      buildUpdateFormData(data, editingProduct),
+    );
 
     setSaving(false);
 

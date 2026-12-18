@@ -6,8 +6,10 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { FormInput } from "@/components";
 import type { Product } from "@/types";
+import { getColorValue } from "@/utils";
 
 import { CheckboxField } from "./checkbox-field";
+import { ImagePicker } from "./image-picker";
 
 import { CATEGORY_OPTIONS, COLLECTION_OPTIONS, PRICE_TYPE_OPTIONS } from "../constants";
 import { editProductSchema, type EditProductFormType } from "../form/edit-schema";
@@ -33,6 +35,8 @@ export const EditProductForm = ({ product, saving, onSubmit }: EditProductFormPr
       price: product.priceType === "custom" ? String(product.price) : "",
       extraCutting: product.extraCutting,
       careInstructions: product.careInstructions.join("\n"),
+      colors: product.colors.map(color => ({ colorId: color._id ?? "", image: null })),
+      image: null,
     },
   });
 
@@ -116,6 +120,35 @@ export const EditProductForm = ({ product, saving, onSubmit }: EditProductFormPr
           compact
           borderRounded="rounded-lg"
         />
+
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-3">
+          <p className="mb-3 text-[10px] font-semibold tracking-widest text-slate-400 uppercase">
+            {hasColors ? "Color images" : "Image"}
+          </p>
+
+          {hasColors ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {product.colors.map((color, index) => (
+                <div
+                  key={color._id ?? index}
+                  className="rounded-xl border border-white/10 bg-black/20 p-2.5"
+                >
+                  <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-300 capitalize">
+                    <span
+                      className="h-3 w-3 rounded-full border border-white/30"
+                      style={{ backgroundColor: getColorValue(color.color) }}
+                    />
+                    {color.color}
+                  </p>
+
+                  <ImagePicker field={`colors.${index}.image`} currentImage={color.media} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ImagePicker field="image" currentImage={product.media} />
+          )}
+        </section>
 
         {hasColors && <CheckboxField field="extraCutting" label="Extra cutting available" />}
 

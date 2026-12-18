@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { imageFile } from "./schema";
+
 export const editProductSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required"),
@@ -10,6 +12,8 @@ export const editProductSchema = z
     price: z.string().optional(),
     extraCutting: z.boolean(),
     careInstructions: z.string().optional(),
+    colors: z.array(z.object({ colorId: z.string().min(1), image: imageFile })),
+    image: imageFile,
   })
   .superRefine((data, ctx) => {
     if (data.priceType === "custom") {

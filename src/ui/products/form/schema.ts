@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const imageFile = z.custom<File | null>(
+export const imageFile = z.custom<File | null>(
   value => value === null || (typeof File !== "undefined" && value instanceof File),
   { message: "Invalid image" },
 );
